@@ -7,11 +7,29 @@
   --font-size: 16px;
 }
 
+html {
+  height: 100%;
+  padding: 0;
+  margin: 0;
+}
+
 body {
   background: var(--bg);
   color: var(--text-color);
   font-family: var(--font-text);
   font-size: var(--font-size);
+
+  height: 100%;
+  padding: 0;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  padding: var(--space);
 }
 
 h1,
@@ -43,6 +61,10 @@ header {
   display: flex;
   align-items: center;
 
+  padding: var(--space);
+
+  border-bottom: 1px solid var(--text-color);
+
   .logo {
     max-width: 10rem;
     border-radius: 0.5rem;
@@ -71,6 +93,26 @@ header {
     text-decoration: none;
     font-style: normal;
     text-transform: uppercase;
+  }
+}
+
+footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+
+  border-top: 1px solid var(--text-color);
+  margin-top: calc(2 * var(--space));
+  padding: var(--space);
+
+  nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  p {
+    display: flex;
+    align-items: center;
   }
 }
 
@@ -130,6 +172,12 @@ header {
     }
   }
 
+  footer nav {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space);
+  }
+
   #index-page .summary {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -144,7 +192,7 @@ header {
       grid-column: 1 / 2;
       grid-row: 2 / 3;
 
-      margin: 1rem;
+      margin: var(--space);
     }
 
     img {
