@@ -1,4 +1,6 @@
-# Sisällysluettelo
+# Kone-Kallio: verkkosivuston ehdotus
+
+## Sisällysluettelo
 
 - [I. Tavoite ja vaatimukset](#i-tavoite-ja-vaatimukset)
 - [II. Kävijät](#ii-kävijät)
@@ -15,7 +17,7 @@
 - [VI. Mitä tarvitsemme teiltä](#vi-mitä-tarvitsemme-teiltä)
 - [VII. Seuraavat vaiheet](#vii-seuraavat-vaiheet)
 
-# I. Tavoite ja vaatimukset
+## I. Tavoite ja vaatimukset
 
 Tavoitteena on luoda selkeä ja helppokäyttöinen verkkosivusto, jonka avulla asiakkaat voivat tutustua yritykseen, vertailla vuokrattavia koneita ja lähettää vuokrauskyselyn. Sivuston tavoitteena on helpottaa sopivan koneen löytämistä sekä yhteydenottoa yritykseen.
 
@@ -28,7 +30,7 @@ Tavoitteena on luoda selkeä ja helppokäyttöinen verkkosivusto, jonka avulla a
 - Lomakkeen tulee havaita virheelliset syötteet ja ilmoittaa onnistuneesta lähetyksestä.
 - Sivustolla käytetään asiakkaan määrittelemää väripalettia.
 
-# II. Kävijät
+## II. Kävijät
 
 ### Urakoitsija
 
@@ -44,71 +46,71 @@ Tavoitteena on luoda selkeä ja helppokäyttöinen verkkosivusto, jonka avulla a
 - Haluaa löytää helposti yhteystiedot.
 - Haluaa lähettää vuokrauskyselyn.
 
-# III. Sisältösuunnitelma
+## III. Sisältösuunnitelma
 
 Sivusto sisältää neljä sivua: Etusivu, Meistä, Kalusto ja Yhteystiedot.
 
-## 3.1 Etusivu
+### 3.1 Etusivu
 
-### Tarkoitus
+#### Tarkoitus: Etusivu
 
 Esitellä yritys ja sen palvelut kävijöille.
 
-### Sisältö
+#### Sisältö: Etusivu
 
 Etusivulla esitellään yritys lyhyesti sekä kerrotaan sen tarjoamista palveluista. Sivulla on tervetuloteksti, kuva rakennuskoneesta sekä linkit sivuston muihin osioihin.
 
-### Seuraava askel
+#### Seuraava askel: Etusivu
 
 Tutustua vuokrattavaan kalustoon.
 
-## 3.2 Meistä
+### 3.2 Meistä
 
-### Tarkoitus
+#### Tarkoitus: Meistä
 
 Kertoa potentiaaliselle asiakkaalle yrityksestä tarkemmin, esitellä yrityksen edut ja vakuuttaa asiakas palvelun laadusta.
 
-### Sisältö
+#### Sisältö: Meistä
 
 Meistä-sivulla kerrotaan yrityksestä, sen toiminnasta ja palveluista. Sivulla esitellään, millaisille asiakkaille palvelut on tarkoitettu sekä mitä etuja yritys tarjoaa asiakkailleen.
 
-### Seuraava askel
+#### Seuraava askel: Meistä
 
 Siirtyä kalustoluetteloon tai yhteystiedoille.
 
-## 3.3 Kalusto
+### 3.3 Kalusto
 
-### Tarkoitus
+#### Tarkoitus: Kalusto
 
 Kalusto-sivu esittelee vuokrattavat koneet. Sivun tarkoituksena on helpottaa eri koneiden vertailua ja sopivan vaihtoehdon valintaa.
 
-### Sisältö
+#### Sisältö: Kalusto
 
 Kalusto-sivulla esitellään vuokrattavat koneet taulukossa. Taulukosta käyttäjä näkee nopeasti koneen tyypin, painon, päivähinnan ja saatavuuden.
 
-### Seuraava askel
+#### Seuraava askel: Kalusto
 
 Ottaa yhteyttä yritykseen tai lähettää vuokrauskysely.
 
-## 3.4 Yhteystiedot
+### 3.4 Yhteystiedot
 
-### Tarkoitus
+#### Tarkoitus: Yhteystiedot
 
 Tarjota asiakkaalle helppo tapa ottaa yhteyttä yritykseen ja lähettää vuokrauskysely.
 
-### Sisältö
+#### Sisältö: Yhteystiedot
 
 Yhteystiedot-sivulla näytetään yrityksen yhteystiedot, kuten puhelinnumero ja sähköpostiosoite. Sivulla on lisäksi vuokrauskyselylomake, jonka avulla asiakas voi lähettää tiedustelun haluamastaan koneesta ja vuokra-ajankohdasta.
 
-### Seuraava askel
+#### Seuraava askel: Yhteystiedot
 
 Odottaa yrityksen vastausta sähköpostitse.
 
-# IV. Esimerkkejä saman alan verkkosivustoista
+## IV. Esimerkkejä saman alan verkkosivustoista
 
-## 4.1 [Scanval](https://www.scanval.net/)
+### 4.1 [Scanval](https://www.scanval.net/)
 
-### Mikä toimii?
+#### Mikä toimii? – Scanval
 
 - Yrityksen toimiala käy nopeasti ilmi etusivulta.
 - Navigaatio on selkeä ja helppokäyttöinen.
@@ -116,41 +118,41 @@ Odottaa yrityksen vastausta sähköpostitse.
 - Kalustoluettelossa on sekä kuvia että perustiedot koneista.
 - Yhteystiedot löytyvät helposti, ja sivustolla on myös kartta.
 
-### Mikä ei toimi?
+#### Mikä ei toimi? – Scanval
 
 - Paikoin teksti on vaikeasti luettavaa.
 - Kalustosivu vaikuttaa hieman sekavalta ja sen rakenne ei ole täysin intuitiivinen.
 - Koneiden saatavuutta ei voi tarkistaa suoraan sivustolta.
 - Vuokraaminen tapahtuu ottamalla yhteyttä yritykseen, eikä sivustolla ole varsinaista vuokrauskyselylomaketta.
 
-### Mitä otamme käyttöön?
+#### Mitä otamme käyttöön? – Scanval
 
 - Selkeä navigaatiorakenne.
 - Kuvien hyödyntäminen kaluston esittelyssä.
 
 ## 4.2 [Lapuan Konevuokraus](https://www.lapuankonevuokraus.fi/)
 
-### Mikä toimii?
+### Mikä toimii? – Lapuan Konevuokraus
 
 - Kalusto on jaettu eri kategorioihin.
 - Sisältö on kirjoitettu selkeästi ja helposti luettavassa muodossa.
 - Yhteystiedot ja aukioloajat löytyvät helposti.
 
-### Mikä ei toimi?
+### Mikä ei toimi? – Lapuan Konevuokraus
 
 - Osa sivuista sisältää hyvin vähän tietoa.
 - Koneista löytyy kuvia ja nimiä, mutta niiden ominaisuuksista kerrotaan vähän.
 - Yrityksen palveluista ei saa selkeää kokonaiskuvaa yhdeltä sivulta.
 - Sivuston nimi viittaa melko kapeaan toimialaan, vaikka palveluita on tarjolla enemmän.
 
-### Mitä otamme käyttöön?
+### Mitä otamme käyttöön? – Lapuan Konevuokraus
 
 - Selkeä ja helposti luettava sisältö.
 - Kaluston jakaminen eri kategorioihin tulevissa vaiheissa.
 
 ## 4.3 [Jumirent](https://www.jumirent.fi/)
 
-### Mikä toimii?
+### Mikä toimii? – Jumirent
 
 - Etusivu antaa nopeasti yleiskuvan yrityksen palveluista.
 - Sivustolla on asiakasarvioita, jotka lisäävät luotettavuutta.
@@ -158,18 +160,18 @@ Odottaa yrityksen vastausta sähköpostitse.
 - Kalustosivu on hyvin jäsennelty ja sisältää kuvia sekä lyhyet kuvaukset koneista.
 - Jokaiselle koneelle on oma esittelysivunsa.
 
-### Mikä ei toimi?
+### Mikä ei toimi? – Jumirent
 
 - Koneita ei voi vertailla samalla sivulla.
 - Vuokraustapa ei aina käy heti ilmi, vaan käyttäjän täytyy tarkastella tuotetietoja tarkemmin.
 - Erillinen yhteystietosivu puuttuu, vaikka yhteystiedot löytyvät sivuston alatunnisteesta.
 
-### Mitä otamme käyttöön?
+### Mitä otamme käyttöön? – Jumirent
 
 - Selkeä etusivu, joka kokoaa tärkeimmät tiedot yhteen paikkaan.
 - Hyvin jäsennelty kalustosivu.
 
-# V. Sävy
+## V. Sävy
 
 Sivuston sävy on selkeä, luotettava ja ammattimainen. Tavoitteena on auttaa asiakasta löytämään tarvitsemansa tiedot nopeasti ilman tarpeetonta markkinointikieltä.
 
@@ -179,14 +181,14 @@ Sivuston sävy on selkeä, luotettava ja ammattimainen. Tavoitteena on auttaa as
 - Koneiden vertailu onnistuu nopeasti.
 - Yhteydenotto ja vuokrauskyselyn lähettäminen on vaivatonta.
 
-# VI. Mitä tarvitsemme teiltä
+## VI. Mitä tarvitsemme teiltä
 
 - Yrityksen esittelyteksti.
 - Kuvat vuokrattavista koneista.
 - Koneiden tiedot.
 - Yhteystiedot.
 
-# VII. Seuraavat vaiheet
+## VII. Seuraavat vaiheet
 
 1. Sivuston rakenteen suunnittelu ja sisällön viimeistely.
 2. Sivuston ulkoasun toteuttaminen asiakkaan toiveiden mukaisesti.
