@@ -14,6 +14,11 @@ body {
   font-size: var(--font-size);
 }
 
+h1,
+h2 {
+  text-align: center;
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -36,12 +41,11 @@ a {
 
 header {
   display: flex;
-  justify-content: start;
   align-items: center;
 
   .logo {
-    width: 40dvw;
-    max-width: 15rem;
+    max-width: 10rem;
+    border-radius: 0.5rem;
   }
 
   .main-menu {
@@ -53,10 +57,11 @@ header {
     flex-flow: column wrap;
     justify-content: space-around;
     align-items: center;
+
     padding: 0;
   }
 
-  .main-menu-li {
+  .main-menu li {
     list-style: none;
     padding-inline: 0;
     margin: 0;
@@ -69,6 +74,51 @@ header {
   }
 }
 
+#index-page {
+  .summary-img {
+    width: 100%;
+    height: 15rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+
+  .catalog-preview ul {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-around;
+    gap: var(--space);
+
+    padding: 0;
+
+    li {
+      width: 20rem;
+      padding: 0.5rem;
+
+      border: 1px solid var(--text-color);
+      border-radius: 1rem;
+
+      text-align: center;
+      list-style: none;
+
+      img {
+        border-radius: 0.5rem;
+
+        width: 20rem;
+        height: 15rem;
+        object-fit: cover;
+      }
+    }
+
+    li:has(a) {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      border: none;
+    }
+  }
+}
+
 @media (min-width: 768px) {
   header .main-menu ul {
     flex-direction: row;
@@ -77,6 +127,29 @@ header {
 
     a {
       font-size: calc(var(--font-size) * 1.2);
+    }
+  }
+
+  #index-page .summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2);
+    gap: var(--space);
+
+    h1 {
+      grid-column: 1 / 3;
+    }
+
+    .text {
+      grid-column: 1 / 2;
+      grid-row: 2 / 3;
+
+      margin: 1rem;
+    }
+
+    img {
+      grid-column: 2 / 3;
+      grid-row: 2 / 3;
     }
   }
 }
