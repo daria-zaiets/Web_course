@@ -1,10 +1,38 @@
 :root {
   --bg: #fbf4ee;
+
+  --surface: #fffaf6;
+  --surface-hover: #f6e8e1;
+
+  --brand-default: #b23a48;
+  --brand-hover: #9c2d3b;
+  --brand-on-brand: #fbf4ee;
+
   --text-color: #3b1f2b;
-  --brand: #b23a48;
+  --text-hover: #3b1f2b;
+
+  --border: #d9c0c2;
+
   --space: 1rem;
   --font-text: system-ui, sans-serif;
   --font-size: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1419;
+
+    --surface: #2b1e26;
+    --surface-hover: #3b2933;
+
+    --brand-default: #b23a48;
+    --brand-hover: #9c2d3b;
+    --brand-on-brand: #ffffff;
+
+    --text-color: #fbf4ee;
+
+    --border: #674754;
+  }
 }
 
 html {
@@ -18,6 +46,7 @@ body {
   color: var(--text-color);
   font-family: var(--font-text);
   font-size: var(--font-size);
+  line-height: 1.5;
 
   height: 100%;
   padding: 0;
@@ -45,15 +74,20 @@ img {
 a {
   color: var(--text-color);
   font-style: italic;
+  text-decoration: none;
+
+  transition: 0.4s;
+  border-bottom: 2px solid transparent;
+
+  &.active {
+    color: var(--brand-on-brand);
+    background: var(--brand-default);
+  }
 
   &:hover,
   &:focus {
-    color: var(--brand);
-    opacity: 0.7;
-  }
-
-  &.active {
-    color: var(--brand);
+    color: var(--brand-on-brand);
+    border-bottom: 2px solid var(--brand-on-brand);
   }
 }
 
@@ -63,7 +97,7 @@ header {
 
   padding: var(--space);
 
-  border-bottom: 1px solid var(--text-color);
+  border-bottom: 1px solid var(--border);
 
   .logo {
     max-width: 10rem;
@@ -79,6 +113,7 @@ header {
     flex-flow: column wrap;
     justify-content: space-around;
     align-items: center;
+    gap: calc(0.25 * var(--space));
 
     padding: 0;
   }
@@ -87,6 +122,14 @@ header {
     list-style: none;
     padding-inline: 0;
     margin: 0;
+
+    &:has(a.active) {
+      background: var(--brand-default);
+
+      padding: calc(0.4 * var(--space));
+
+      border-radius: 0.5rem;
+    }
   }
 
   a {
@@ -101,13 +144,14 @@ footer {
   flex-direction: row;
   justify-content: space-between;
 
-  border-top: 1px solid var(--text-color);
+  border-top: 1px solid var(--border);
   margin-top: calc(2 * var(--space));
   padding: var(--space);
 
   nav {
     display: flex;
     flex-direction: column;
+    text-align: center;
   }
 
   p {
@@ -136,8 +180,9 @@ footer {
       width: 20rem;
       padding: 0.5rem;
 
-      border: 1px solid var(--text-color);
+      border: 1px solid var(--border);
       border-radius: 1rem;
+      background: var(--surface);
 
       text-align: center;
       list-style: none;
@@ -157,6 +202,7 @@ footer {
       align-items: center;
 
       border: none;
+      background: none;
     }
   }
 }
