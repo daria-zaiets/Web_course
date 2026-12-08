@@ -322,6 +322,67 @@ footer {
   }
 }
 
+#listing-page {
+  .table-section {
+    max-width: 40rem;
+    margin: auto;
+  }
+
+  .availability-info {
+    font-size: small;
+    margin-bottom: 0;
+
+    .green {
+      color: var(--success);
+    }
+
+    .red {
+      color: var(--error);
+    }
+  }
+
+  table {
+    width: 100%;
+
+    border-collapse: separate;
+    border-spacing: 0 0.75rem;
+
+    th,
+    td {
+      padding: 0.25rem 0.3rem;
+      text-align: center;
+      background-color: var(--surface);
+    }
+
+    tr {
+      background-color: var(--surface);
+
+      td:first-child,
+      th:first-child {
+        border-radius: 5px 0 0 5px;
+      }
+
+      td:last-child,
+      th:last-child {
+        border-radius: 0 5px 5px 0;
+      }
+    }
+
+    .available td:first-child {
+      border-left: 4px solid var(--success);
+    }
+
+    .unavailable td:first-child {
+      border-left: 4px solid var(--error);
+    }
+
+    .type-column {
+      max-width: 7rem;
+      overflow-wrap: break-word;
+    }
+  }
+}
+
 #contact-page {
   .form-field {
     display: grid;
@@ -356,7 +417,7 @@ footer {
   }
 }
 
-@media (min-width: 768px) {
+@media screen and (min-width: 768px) {
   header .main-menu ul {
     flex-direction: row;
     justify-content: center;
