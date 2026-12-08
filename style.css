@@ -1,6 +1,7 @@
 :root {
-  --bg: #fbf4ee;
+  /* colors */
 
+  --bg: #fbf4ee;
   --surface: #fffaf6;
   --surface-hover: #f6e8e1;
 
@@ -15,10 +16,6 @@
   --border-default: #d9c0c2;
   --border-focus: #9d7b88;
 
-  --space: 1rem;
-  --font-text: system-ui, sans-serif;
-  --font-size: 16px;
-
   --input-bg: #fffaf6;
   --input-hover: #f4e8e1;
   --input-selected-bg: #fce2e2;
@@ -26,10 +23,35 @@
 
   --error: #b02d39;
   --success: #286247;
+
+  /* spacing */
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space: 1rem;
+  --space-lg: 2rem;
+
+  /* fonts */
+
+  --font-text: system-ui, sans-serif;
+
+  --font-size-sm: 0.875rem;
+  --font-size: 1rem;
+  --font-size-lg: 1.2rem;
+
+  --font-weight-semibold: 600;
+
+  /* radius */
+
+  --radius-sm: 0.5rem;
+  --radius: 0.75rem;
+  --radius-lg: 1rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
+    /* colors */
+
     --bg: #1c1419;
 
     --surface: #2b1e26;
@@ -145,10 +167,10 @@ textarea,
 select {
   width: 100%;
 
-  padding: 0.75rem 1rem;
+  padding: var(--space);
 
   border: 2px solid var(--border-default);
-  border-radius: 0.75rem;
+  border-radius: var(--radius);
 
   background: var(--input-bg);
   color: var(--text-primary);
@@ -179,15 +201,15 @@ input[type="submit"],
 button {
   border: none;
 
-  padding: 0.75rem 1.25rem;
+  padding: var(--space) var(--space-lg);
 
   background: var(--brand-default);
   color: var(--brand-on-brand);
 
-  border-radius: 0.75rem;
+  border-radius: var(--radius);
 
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 
   cursor: pointer;
 
@@ -201,9 +223,9 @@ button {
 label {
   display: block;
 
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--space-xs);
 
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 header {
@@ -216,7 +238,7 @@ header {
 
   .logo {
     max-width: 10rem;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-sm);
   }
 
   .main-menu {
@@ -228,7 +250,7 @@ header {
     flex-flow: column wrap;
     justify-content: space-around;
     align-items: center;
-    gap: calc(0.25 * var(--space));
+    gap: var(--space-xs);
 
     padding: 0;
   }
@@ -243,7 +265,7 @@ header {
 
       padding: calc(0.4 * var(--space));
 
-      border-radius: 0.5rem;
+      border-radius: var(--radius-sm);
     }
   }
 
@@ -260,7 +282,7 @@ footer {
   justify-content: space-between;
 
   border-top: 1px solid var(--border-default);
-  margin-top: calc(2 * var(--space));
+  margin-top: var(--space-lg);
   padding: var(--space);
 
   nav {
@@ -280,7 +302,7 @@ footer {
     width: 100%;
     height: 15rem;
     object-fit: cover;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-sm);
   }
 
   .catalog-preview ul {
@@ -293,17 +315,17 @@ footer {
 
     li {
       width: 20rem;
-      padding: 0.5rem;
+      padding: var(--space-sm);
 
       border: 1px solid var(--border-default);
-      border-radius: 1rem;
+      border-radius: var(--radius-lg);
       background: var(--surface);
 
       text-align: center;
       list-style: none;
 
       img {
-        border-radius: 0.5rem;
+        border-radius: var(--radius-sm);
 
         width: 20rem;
         height: 15rem;
@@ -329,7 +351,7 @@ footer {
   }
 
   .availability-info {
-    font-size: small;
+    font-size: var(--font-size-sm);
     margin-bottom: 0;
 
     .green {
@@ -345,11 +367,11 @@ footer {
     width: 100%;
 
     border-collapse: separate;
-    border-spacing: 0 0.75rem;
+    border-spacing: 0 var(--space);
 
     th,
     td {
-      padding: 0.25rem 0.3rem;
+      padding: var(--space-xs);
       text-align: center;
       background-color: var(--surface);
     }
@@ -386,7 +408,7 @@ footer {
 #contact-page {
   .form-field {
     display: grid;
-    gap: 0.25rem;
+    gap: var(--space-xs);
     margin-bottom: var(--space);
 
     .error-msg,
@@ -421,10 +443,10 @@ footer {
   header .main-menu ul {
     flex-direction: row;
     justify-content: center;
-    gap: 2rem;
+    gap: var(--space-lg);
 
     a {
-      font-size: calc(var(--font-size) * 1.2);
+      font-size: var(--font-size-lg);
     }
   }
 
