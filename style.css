@@ -23,6 +23,9 @@
 
   --error: #b02d39;
   --success: #286247;
+  --success-bg: #e3efe6;
+
+  --box-shadow: #00000078;
 
   /* spacing */
 
@@ -74,7 +77,8 @@
     --input-selected-text: #fff0ee;
 
     --error: #f69ba3;
-    --success: #91cfaa;
+    --success: #b3e5c6;
+    --success-bg: #20392c;
   }
 
   input {
@@ -430,6 +434,25 @@ footer {
     select[aria-invalid="true"] {
       border-color: var(--error);
     }
+  }
+}
+
+#success-popup {
+  max-width: 350px;
+  width: 80%;
+
+  padding: 0;
+  margin: var(--space) auto;
+
+  border: none;
+  border-radius: var(--radius-sm);
+
+  color: var(--success);
+  background-color: var(--success-bg);
+  box-shadow: 0 10px 25px var(--box-shadow);
+
+  #popup-message {
+    text-align: center;
   }
 }
 

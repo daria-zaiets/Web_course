@@ -1,3 +1,5 @@
+const popup = document.getElementById("success-popup");
+
 const form = document.forms["request-form"];
 form.noValidate = true;
 
@@ -47,9 +49,19 @@ form.addEventListener("submit", (event) => {
   console.log(data);
   localStorage.setItem("requestDraft", JSON.stringify(data));
 
+  showPopup();
+
   localStorage.removeItem(KEY);
   form.reset();
 });
+
+function showPopup() {
+  popup.showPopover();
+
+  setTimeout(() => {
+    popup.hidePopover();
+  }, 5000);
+}
 
 function handleFormErrors(form) {
   for (const element of form.elements) {

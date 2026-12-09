@@ -151,8 +151,13 @@
           ></textarea>
         </div>
 
-        <button type="submit">Lähetä kysely</button>
+        <button type="submit" popovertarget="success-popup">
+          Lähetä kysely
+        </button>
       </form>
+      <div id="success-popup" popover="manual">
+        <p id="popup-message" role="status">Vuokrauskysely on valmis!</p>
+      </div>
     </main>
 
     <footer>
