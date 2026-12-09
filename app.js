@@ -1,4 +1,5 @@
 const form = document.forms["request-form"];
+form.noValidate = true;
 
 const startDateInput = form.elements["sart-date"];
 const endDateInput = form.elements["end-date"];
