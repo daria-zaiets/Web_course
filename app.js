@@ -1,5 +1,12 @@
 const form = document.forms["request-form"];
 
+const startDateInput = form.elements["sart-date"];
+const endDateInput = form.elements["end-date"];
+
+const today = new Date().toISOString().split("T")[0];
+startDateInput.min = today;
+endDateInput.min = today;
+
 function showError(field, message) {
   document.querySelector(`#${field.id} + .error-msg`).textContent = message;
   field.setAttribute("aria-invalid", "true");
