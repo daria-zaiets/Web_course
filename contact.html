@@ -45,9 +45,9 @@
       </ul>
 
       <h2>Vuokrauskysely</h2>
-      <form id="request-form" novalidate>
+      <form id="request-form" action="/contact" method="post" novalidate>
         <div class="form-field">
-          <label for="first-name">Etunimi *</label>
+          <label for="first-name">Etunimi</label>
           <input
             type="text"
             name="first-name"
@@ -56,11 +56,11 @@
             autocomplete="on"
             required
           />
-          <span class="error-msg">Tämä kenttä on pakollinen</span>
+          <p class="error-msg"></p>
         </div>
 
         <div class="form-field">
-          <label for="last-name">Sukunimi *</label>
+          <label for="last-name">Sukunimi</label>
           <input
             type="text"
             name="last-name"
@@ -69,11 +69,11 @@
             autocomplete="on"
             required
           />
-          <span class="error-msg">Tämä kenttä on pakollinen</span>
+          <p class="error-msg"></p>
         </div>
 
         <div class="form-field">
-          <label for="email">Sähköposti *</label>
+          <label for="email">Sähköposti</label>
           <input
             type="email"
             name="email"
@@ -82,10 +82,7 @@
             autocomplete="on"
             required
           />
-          <span class="error-msg">Tämä kenttä on pakollinen</span>
-          <span class="error-msg-format"
-            >Syötä kelvollinen sähköpostiosoite</span
-          >
+          <p class="error-msg"></p>
         </div>
 
         <div class="form-field">
@@ -98,11 +95,11 @@
             placeholder="+358 40 123 4567"
             autocomplete="on"
           />
-          <span class="error-msg">Please enter a valid phone number.</span>
+          <p class="error-msg"></p>
         </div>
 
         <div class="form-field">
-          <label for="rental-item">Vuokrattava kone * </label>
+          <label for="rental-item">Vuokrattava kone </label>
           <select
             name="rental-item"
             id="rental-item"
@@ -118,11 +115,11 @@
             </option>
             <option value="lumag-hez30">Halkomakone - Lumag HEZ30</option>
           </select>
-          <span class="error-msg">Tämä kenttä on pakollinen</span>
+          <p class="error-msg"></p>
         </div>
 
         <div class="form-field">
-          <label for="sart-date">Vuokrauksen alkamispäivä * </label>
+          <label for="sart-date">Vuokrauksen alkamispäivä </label>
           <input
             type="date"
             name="sart-date"
@@ -130,11 +127,11 @@
             autocomplete="on"
             required
           />
-          <span class="error-msg">Tämä kenttä on pakollinen</span>
+          <p class="error-msg"></p>
         </div>
 
         <div class="form-field">
-          <label for="end-date">Vuokrauksen päättymispäivä * </label>
+          <label for="end-date">Vuokrauksen päättymispäivä </label>
           <input
             type="date"
             name="end-date"
@@ -142,7 +139,7 @@
             autocomplete="on"
             required
           />
-          <span class="error-msg">Tämä kenttä on pakollinen</span>
+          <p class="error-msg"></p>
         </div>
 
         <div class="form-field">
