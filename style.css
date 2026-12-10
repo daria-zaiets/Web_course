@@ -154,88 +154,6 @@ a {
   }
 }
 
-form {
-  display: grid;
-  gap: var(--space);
-  margin: auto;
-
-  max-width: 40rem;
-
-  ::placeholder {
-    color: var(--placeholder);
-  }
-}
-
-input,
-textarea,
-select {
-  width: 100%;
-
-  padding: var(--space);
-
-  border: 2px solid var(--border-default);
-  border-radius: var(--radius);
-
-  background: var(--input-bg);
-  color: var(--text-primary);
-
-  font: inherit;
-
-  transition:
-    border-color 0.5s ease,
-    background-color 0.5s ease,
-    box-shadow 0.5s ease;
-
-  &:hover {
-    background: var(--input-hover);
-  }
-
-  &:focus {
-    outline: none;
-
-    color: var(--input-selected-text);
-    background: var(--input-selected-bg);
-    border-color: var(--border-focus);
-
-    box-shadow: 0 0 15px 4px var(--input-selected-bg);
-  }
-}
-
-.form-field:has(:required) label::after {
-  content: " *";
-}
-
-input[type="submit"],
-button {
-  border: none;
-
-  padding: var(--space) var(--space-lg);
-
-  background: var(--brand-default);
-  color: var(--brand-on-brand);
-
-  border-radius: var(--radius);
-
-  font: inherit;
-  font-weight: var(--font-weight-semibold);
-
-  cursor: pointer;
-
-  transition: background-color 0.25s ease;
-
-  &:hover {
-    background: var(--brand-hover);
-  }
-}
-
-label {
-  display: block;
-
-  margin-bottom: var(--space-xs);
-
-  font-weight: var(--font-weight-semibold);
-}
-
 header {
   display: flex;
   align-items: center;
@@ -358,6 +276,16 @@ footer {
     margin: var(--space-lg) auto;
   }
 
+  #top-review {
+    display: flex;
+    flex-flow: row;
+    justify-content: flex-start;
+    gap: var(--space-sm);
+
+    max-width: 20rem;
+    margin: var(--space-lg) auto;
+  }
+
   .review-title {
     display: flex;
     flex-flow: row;
@@ -458,6 +386,86 @@ footer {
     select[aria-invalid="true"] {
       border-color: var(--error);
     }
+  }
+  form {
+    display: grid;
+    gap: var(--space);
+    margin: auto;
+
+    max-width: 40rem;
+
+    ::placeholder {
+      color: var(--placeholder);
+    }
+  }
+
+  input,
+  textarea,
+  select {
+    width: 100%;
+
+    padding: var(--space);
+
+    border: 2px solid var(--border-default);
+    border-radius: var(--radius);
+
+    background: var(--input-bg);
+    color: var(--text-primary);
+
+    font: inherit;
+
+    transition:
+      border-color 0.5s ease,
+      background-color 0.5s ease,
+      box-shadow 0.5s ease;
+
+    &:hover {
+      background: var(--input-hover);
+    }
+
+    &:focus {
+      outline: none;
+
+      color: var(--input-selected-text);
+      background: var(--input-selected-bg);
+      border-color: var(--border-focus);
+
+      box-shadow: 0 0 15px 4px var(--input-selected-bg);
+    }
+  }
+
+  .form-field:has(:required) label::after {
+    content: " *";
+  }
+
+  input[type="submit"],
+  button {
+    border: none;
+
+    padding: var(--space) var(--space-lg);
+
+    background: var(--brand-default);
+    color: var(--brand-on-brand);
+
+    border-radius: var(--radius);
+
+    font: inherit;
+    font-weight: var(--font-weight-semibold);
+
+    cursor: pointer;
+
+    transition: background-color 0.25s ease;
+
+    &:hover {
+      background: var(--brand-hover);
+    }
+  }
+  label {
+    display: block;
+
+    margin-bottom: var(--space-xs);
+
+    font-weight: var(--font-weight-semibold);
   }
 }
 
