@@ -352,6 +352,30 @@ footer {
   }
 }
 
+#reviews {
+  .review-card {
+    max-width: 20rem;
+    margin: var(--space-lg) auto;
+  }
+
+  .review-title {
+    display: flex;
+    flex-flow: row;
+    justify-content: space-between;
+    gap: var(--space-sm);
+
+    .client-name {
+      margin: 0;
+      flex: 1;
+    }
+
+    .starts {
+      width: 10rem;
+      text-align: center;
+    }
+  }
+}
+
 #listing-page {
   .table-section {
     max-width: 40rem;
