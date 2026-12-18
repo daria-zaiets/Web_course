@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css" />
     <script src="app.js" defer></script>
+    <script
+      src="https://kit.fontawesome.com/a4b5e23a1f.js"
+      crossorigin="anonymous"
+    ></script>
     <title>Kalusto Kone-Kallio</title>
   </head>
   <body>
@@ -49,42 +53,34 @@
         </p>
 
         <table>
-          <tr>
-            <th class="type-column">Tyyppi</th>
-            <th>Malli</th>
-            <th>Paino</th>
-            <th>€/p</th>
-          </tr>
-          <tr class="available">
-            <td class="type-column">Minikaivuri</td>
-            <td>Kubota KX019-4</td>
-            <td>1900 kg</td>
-            <td>95€</td>
-          </tr>
-          <tr class="unavailable">
-            <td class="type-column">Minikaivuri</td>
-            <td>Bobcat E20</td>
-            <td>1980 kg</td>
-            <td>100€</td>
-          </tr>
-          <tr class="available">
-            <td class="type-column">Tärylevy</td>
-            <td>Husqvarna LF75</td>
-            <td>92 kg</td>
-            <td>35€</td>
-          </tr>
-          <tr class="available">
-            <td class="type-column">Tärylevy</td>
-            <td>Wacker Neuson WP1550</td>
-            <td>84 kg</td>
-            <td>40€</td>
-          </tr>
-          <tr class="unavailable">
-            <td class="type-column">Halkomakone</td>
-            <td>Lumag HEZ 30</td>
-            <td>240 kg</td>
-            <td>45€</td>
-          </tr>
+          <thead>
+            <tr>
+              <th class="type">Tyyppi</th>
+              <th class="model">Malli</th>
+              <th class="weight sortable">
+                <button>
+                  <span>Paino (kg)</span>
+                  <i class="fa-solid fa-arrow-up-9-1"></i>
+                </button>
+              </th>
+              <th class="price sortable">
+                <button>
+                  <span>€/p</span>
+                  <i class="fa-solid fa-arrow-down-1-9"></i>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <template id="machine-item-template">
+              <tr class="available">
+                <td class="type">Minikaivuri</td>
+                <td class="model">Kubota KX019-4</td>
+                <td class="weight">1900 kg</td>
+                <td class="price">95€</td>
+              </tr>
+            </template>
+          </tbody>
         </table>
       </section>
     </main>

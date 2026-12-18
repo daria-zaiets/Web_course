@@ -1,3 +1,41 @@
+const machineCatalog = [
+  {
+    type: "Minikaivuri",
+    model: "Kubota KX019-4",
+    weight: 1900,
+    price: 95,
+    isAvailiable: true,
+  },
+  {
+    type: "Minikaivuri",
+    model: "Bobcat E20",
+    weight: 1980,
+    price: 100,
+    isAvailiable: false,
+  },
+  {
+    type: "Tärylevy",
+    model: "Husqvarna LF75",
+    weight: 92,
+    price: 35,
+    isAvailiable: true,
+  },
+  {
+    type: "Tärylevy",
+    model: "Wacker Neuson WP1550",
+    weight: 84,
+    price: 40,
+    isAvailiable: true,
+  },
+  {
+    type: "Halkomakone",
+    model: "Lumag HEZ 30",
+    weight: 240,
+    price: 45,
+    isAvailiable: false,
+  },
+];
+
 const pageId = document.querySelector("main").getAttribute("id");
 
 switch (pageId) {
@@ -5,13 +43,32 @@ switch (pageId) {
     handleContactPage();
 
   case "listing-page":
-    handleListingPage();
+    handleListingPage(machineCatalog);
 
   default:
     break;
 }
 
-function handleListingPage() {}
+function handleListingPage(machineCatalog) {
+  const table = document.querySelector("table");
+  const template = document.querySelector("#machine-item-template");
+
+  for (const item of machineCatalog) {
+    const tr = template.content.firstElementChild.cloneNode(true);
+
+    const className = item.isAvailiable ? "available" : "unavailable";
+    tr.classList.add(className);
+
+    for (const property in item) {
+      if (property == "isAvailiable") break;
+
+      td = tr.querySelector(`td.${property}`);
+      td.textContent = item[property];
+    }
+
+    table.appendChild(tr);
+  }
+}
 
 function handleContactPage() {
   const FORM_KEY = "request-form";
