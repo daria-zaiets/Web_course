@@ -1,61 +1,92 @@
-const popup = document.getElementById("success-popup");
+const pageId = document.querySelector("main").getAttribute("id");
 
-const form = document.forms["request-form"];
-form.noValidate = true;
+switch (pageId) {
+  case "contact-page":
+    handleContactPage();
 
-const startDateInput = form.elements["sart-date"];
-const endDateInput = form.elements["end-date"];
+  case "listing-page":
+    handleListingPage();
 
-const today = new Date().toISOString().split("T")[0];
-startDateInput.min = today;
-endDateInput.min = today;
-
-const KEY = "request-form";
-
-// Enter form fields from LS if any
-const saved = JSON.parse(localStorage.getItem(KEY));
-
-if (saved) {
-  for (const [name, value] of Object.entries(saved)) {
-    form.elements[name].value = value;
-  }
+  default:
+    break;
 }
 
-// Save form fields to LS
-form.addEventListener("input", () => {
-  const data = Object.fromEntries(new FormData(form));
-  localStorage.setItem(KEY, JSON.stringify(data));
-});
+function handleListingPage() {}
 
-// Clear errors
-form.addEventListener("input", (event) => {
-  const field = event.target;
-  if (field.getAttribute("aria-invalid") === "true" && field.validity.valid) {
-    clearError(field);
-  }
-});
+function handleContactPage() {
+  const FORM_KEY = "request-form";
+  const form = document.forms[FORM_KEY];
 
-// Handle Submit action
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  if (!form.checkValidity()) {
-    handleFormErrors(form);
+  if (!form) {
     return;
   }
 
+  form.noValidate = true;
+
+  initializeDateFields(form);
+
+  // Enter form fields from LS if any
+  const saved = JSON.parse(localStorage.getItem(FORM_KEY));
+
+  if (saved) {
+    for (const [name, value] of Object.entries(saved)) {
+      form.elements[name].value = value;
+    }
+  }
+
+  // Save form fields to LS
+  form.addEventListener("input", () => {
+    const data = Object.fromEntries(new FormData(form));
+    localStorage.setItem(FORM_KEY, JSON.stringify(data));
+  });
+
+  // Clear form errors
+  form.addEventListener("input", (event) => {
+    const field = event.target;
+    if (field.getAttribute("aria-invalid") === "true" && field.validity.valid) {
+      clearError(field);
+    }
+  });
+
+  // Handle Submit action
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      handleFormErrors(form);
+      return;
+    }
+
+    submitFormData(form, FORM_KEY);
+  });
+}
+
+function submitFormData(form, formKey) {
   const data = Object.fromEntries(new FormData(form));
 
+  // store submitted data
+  localStorage.setItem(`${formKey}-submitted`, JSON.stringify(data));
   console.log(data);
-  localStorage.setItem("requestDraft", JSON.stringify(data));
+
+  // reset form fields
+  localStorage.removeItem(formKey);
+  form.reset();
 
   showPopup();
+}
 
-  localStorage.removeItem(KEY);
-  form.reset();
-});
+function initializeDateFields(form) {
+  const startDateInput = form.elements["sart-date"];
+  const endDateInput = form.elements["end-date"];
+
+  const today = new Date().toISOString().split("T")[0];
+  startDateInput.min = today;
+  endDateInput.min = today;
+}
 
 function showPopup() {
+  const popup = document.getElementById("success-popup");
+
   popup.showPopover();
 
   setTimeout(() => {
