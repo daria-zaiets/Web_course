@@ -394,16 +394,24 @@ footer {
           flex: 1;
           text-align: center;
         }
+
+        &[data-order="none"] {
+          svg {
+            height: var(--font-size-sm);
+          }
+        }
+
+        &:not([data-order="none"]) {
+          svg {
+            color: var(--text-secondary);
+          }
+        }
       }
 
       button:hover,
       button:focus {
         background: var(--surface-hover);
         border: 1px solid var(--border-focus);
-
-        svg {
-          color: var(--text-secondary);
-        }
       }
     }
   }

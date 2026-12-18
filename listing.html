@@ -8,6 +8,7 @@
     <script
       src="https://kit.fontawesome.com/a4b5e23a1f.js"
       crossorigin="anonymous"
+      defer
     ></script>
     <title>Kalusto Kone-Kallio</title>
   </head>
@@ -58,31 +59,31 @@
               <th class="type">Tyyppi</th>
               <th class="model">Malli</th>
               <th class="weight sortable">
-                <button>
+                <button data-sort-key="weight" data-order="none">
                   <span>Paino (kg)</span>
-                  <i class="fa-solid fa-arrow-up-9-1"></i>
+                  <i class="fa-solid fa-up-down"></i>
                 </button>
               </th>
               <th class="price sortable">
-                <button>
+                <button data-sort-key="price" data-order="none">
                   <span>€/p</span>
-                  <i class="fa-solid fa-arrow-down-1-9"></i>
+                  <i class="fa-solid fa-up-down"></i>
                 </button>
               </th>
             </tr>
           </thead>
-          <tbody>
-            <template id="machine-item-template">
-              <tr class="available">
-                <td class="type">Minikaivuri</td>
-                <td class="model">Kubota KX019-4</td>
-                <td class="weight">1900 kg</td>
-                <td class="price">95€</td>
-              </tr>
-            </template>
-          </tbody>
+          <tbody></tbody>
         </table>
       </section>
+
+      <template id="machine-item-template">
+        <tr class="available">
+          <td class="type">Minikaivuri</td>
+          <td class="model">Kubota KX019-4</td>
+          <td class="weight">1900 kg</td>
+          <td class="price">95€</td>
+        </tr>
+      </template>
     </main>
 
     <footer>

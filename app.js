@@ -49,11 +49,66 @@ switch (pageId) {
     break;
 }
 
-function handleListingPage(machineCatalog) {
-  const table = document.querySelector("table");
+function handleListingPage(catalog) {
+  const tbody = document.querySelector("tbody");
+  const sortBtns = document.querySelectorAll(".sortable button");
+
+  for (const sortBtn of sortBtns) {
+    sortBtn.addEventListener("click", () =>
+      clickSort(tbody, sortBtn, [...catalog]),
+    );
+  }
+
+  tbody.append(...createTableRows(catalog));
+}
+
+function clickSort(tbody, sortBtn, catalog) {
+  const key = sortBtn.dataset.sortKey;
+  const order = sortBtn.dataset.order;
+
+  let sortCatalogParams = { catalog, key, order };
+
+  if (order === "none") {
+    sortBtn.dataset.order = "asc";
+    sortCatalogParams = { ...sortCatalogParams, order: "asc" };
+
+    sortBtn.querySelector("svg").classList.remove("fa-up-down");
+    sortBtn.querySelector("svg").classList.add("fa-arrow-down-1-9");
+  } else if (order === "asc") {
+    sortBtn.dataset.order = "desc";
+    sortCatalogParams = { ...sortCatalogParams, order: "desc" };
+
+    sortBtn.querySelector("svg").classList.remove("fa-arrow-down-1-9");
+    sortBtn.querySelector("svg").classList.add("fa-arrow-up-9-1");
+  } else if (order === "desc") {
+    sortBtn.dataset.order = "none";
+    sortCatalogParams = { ...sortCatalogParams, order: "none" };
+
+    sortBtn.querySelector("svg").classList.remove("fa-arrow-up-9-1");
+    sortBtn.querySelector("svg").classList.add("fa-up-down");
+  }
+
+  sortedCatalog = sortCatalog(sortCatalogParams);
+  tbody.replaceChildren(...createTableRows(sortedCatalog));
+}
+
+function sortCatalog({ catalog, key, order }) {
+  let sortedCatalog = [...catalog];
+
+  if (order === "none") return sortedCatalog;
+
+  sortedCatalog.sort((a, b) => {
+    if (order === "asc") return a[key] - b[key];
+    if (order === "desc") return b[key] - a[key];
+  });
+
+  return sortedCatalog;
+}
+
+function createTableRows(catalog) {
   const template = document.querySelector("#machine-item-template");
 
-  for (const item of machineCatalog) {
+  return catalog.map((item) => {
     const tr = template.content.firstElementChild.cloneNode(true);
 
     const className = item.isAvailiable ? "available" : "unavailable";
@@ -66,8 +121,8 @@ function handleListingPage(machineCatalog) {
       td.textContent = item[property];
     }
 
-    table.appendChild(tr);
-  }
+    return tr;
+  });
 }
 
 function handleContactPage() {
