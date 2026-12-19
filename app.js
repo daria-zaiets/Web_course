@@ -20,22 +20,47 @@ switch (pageId) {
     break;
 }
 
-async function fetchItems(cursor = null) {
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function fetchWithRetry(url, statusElement = null, maxTries = 3) {
+  for (let attempt = 1; attempt <= maxTries; attempt++) {
+    try {
+      const res = await fetch(url);
+
+      if (!res.ok) {
+        const error = new Error(`HTTP ${res.status}`);
+        error.status = res.status;
+        error.retryAfter = Number(res.headers.get("Retry-After")) || 3;
+
+        throw error;
+      }
+
+      return await res.json();
+    } catch (error) {
+      if (error.status !== 429 || attempt === maxTries) {
+        throw error;
+      }
+
+      if (statusElement) {
+        statusElement.textContent = `Palvelin on ruuhkautunut. Yritetään uudelleen ${error.retryAfter} s kuluttua... (${attempt}/${maxTries - 1})`;
+      }
+
+      await wait(error.retryAfter * 1000);
+    }
+  }
+}
+
+async function fetchItems(cursor = null, statusElement = null) {
   const url = new URL(`${BASE_URL}/items`);
   url.searchParams.set("customer", CUSTOMER_ID);
-  url.searchParams.set("limit", 4);
 
   if (cursor) {
     url.searchParams.set("cursor", cursor);
   }
 
-  const res = await fetch(url);
-
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status}`);
-  }
-
-  return await res.json();
+  return await fetchWithRetry(url, statusElement);
 }
 
 async function handleListingPage() {
@@ -65,7 +90,7 @@ async function handleTableData(cursor, statusLine, tableBody, loadMoreBtn) {
   loadMoreBtn.disabled = true;
 
   try {
-    const data = await fetchItems(cursor);
+    const data = await fetchItems(cursor, statusLine);
 
     machineCatalog = cursor ? [...machineCatalog, ...data.items] : data.items;
 

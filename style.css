@@ -327,7 +327,6 @@ footer {
 
   #status-line {
     margin: 0;
-    font-size: var(--font-size-sm);
     font-style: italic;
   }
 
