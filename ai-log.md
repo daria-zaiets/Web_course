@@ -27,3 +27,17 @@ Copilot auttoi ymmärtämään mobile-first-suunnittelun periaatteita ja ehdotti
 ### Kuinka hyvin tekoäly toimi?
 
 Kaikki ehdotukset eivät sopineet suoraan projektiin. Muokkasin ulkoasua, taulukon rakennetta ja värivalintoja omien suunnitteluratkaisujeni ja asiakkaan vaatimusten mukaisesti.
+
+## E3
+
+### Mitä minä kysyin?
+
+Käytin tekoälyä oppimisen tukena, kun pohdin parhaita käytäntöjä saavutettavuuden ja responsiivisuuden toteuttamiseen. Kysyin selityksiä esimerkiksi ARIA-attribuuttien (role="status") toiminnasta, ruudunlukijan käytöstä testaamisessa sekä JavaScriptin perusperiaatteista taulukon tietojen päivittämisessä. Lisäksi tarkistin muutamien tehtävänannon suomenkielisten termien merkityksen.
+
+### Kuinka hyvin tekoäly toimi?
+
+Tekoäly vastasi kysymyksiini selkeästi ja toimi hyvänä keskustelukumppanina aiheiden opiskelussa. Sain hyviä perusteluja sille, miksi tietyt HTML-rakenteet ja CSS-ratkaisut parantavat sivun käytettävyyttä näppäimistöllä ja ruudunlukijalla. Selitykset auttoivat minua ymmärtämään paremmin, mitä asioita minun tulee huomioida omaa ratkaisua suunnitellessani.
+
+### Mitä piti säätää?
+
+Koska sain tekoälyltä vain yleisiä periaatteita ja suuntaviivoja, suunnittelin ja kirjoitin varsinaisen toteutuksen täysin itse oman koodini pohjalta. Sovelsin saamiani neuvoja omaan HTML-rakenteeseeni, rakensin lajittelulogiikan useammalle sarakkeelle ja muokkasin responsiiviset tyylit sopimaan omaan ulkoasuuni. Lopuksi testasin kaikki toiminnot itse näppäimistöllä ja ruudunlukijalla.
