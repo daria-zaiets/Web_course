@@ -1,158 +1,161 @@
 import { fetchItems } from "./api.js";
 
-let machineCatalog = [];
-let currentNextCursor = null;
+let items = [];
+let itemsTotal = 0;
+let nextCursor = null;
+let activeSortKey = null;
+let activeSortOrder = "none";
 
 const statusLine = document.querySelector("#status-line");
 const tableBody = document.querySelector("tbody");
 const loadMoreBtn = document.querySelector("#load-more-btn");
 const sortBtns = document.querySelectorAll(".sortable button");
+const rowTemplate = document.querySelector("#machine-item-template");
 
-handleTableData();
+const SORT_CYCLE = {
+  none: { next: "asc", icon: "fa-arrow-down-1-9" },
+  asc: { next: "desc", icon: "fa-arrow-up-9-1" },
+  desc: { next: "none", icon: "fa-up-down" },
+};
 
-for (const sortBtn of sortBtns) {
-  sortBtn.addEventListener("click", () =>
-    clickSort(tableBody, sortBtn, statusLine),
-  );
-}
+const LABELS = {
+  columns: { weight_kg: "painon", price_day: "hinnan" },
+  orders: { asc: "nouseva", desc: "laskeva" },
+};
+
+sortBtns.forEach((btn) => btn.addEventListener("click", () => handleSort(btn)));
 
 loadMoreBtn.addEventListener("click", () => {
-  if (currentNextCursor) {
-    handleTableData(currentNextCursor);
-  }
+  if (nextCursor) loadMoreItems(nextCursor);
 });
 
-async function handleTableData(cursor = null) {
-  statusLine.textContent = "Ladataan...";
-  tableBody.setAttribute("aria-busy", "true");
-  loadMoreBtn.disabled = true;
+loadMoreItems();
+
+async function loadMoreItems(cursor = null) {
+  setLoadingState(true);
 
   try {
     const data = await fetchItems(cursor, statusLine);
 
-    machineCatalog = cursor ? [...machineCatalog, ...data.items] : data.items;
+    items = cursor ? [...items, ...data.items] : data.items;
+    itemsTotal = data.total;
+    nextCursor = data.next;
 
-    if (machineCatalog.length === 0) {
+    if (items.length === 0) {
       statusLine.textContent = "Ei tuotteita saatavilla";
       tableBody.replaceChildren();
       return;
     }
 
-    tableBody.replaceChildren(...createTableRows(machineCatalog));
-    statusLine.textContent = `Näytetään ${machineCatalog.length}/${data.total} tuotetta (ei lajiteltu)`;
+    const itemsToRender = getSortedItems(items, activeSortKey, activeSortOrder);
+    renderTable(itemsToRender);
+    updateStatusLine(activeSortOrder, activeSortKey);
 
-    currentNextCursor = data.next;
-    loadMoreBtn.hidden = !currentNextCursor;
+    loadMoreBtn.hidden = !nextCursor;
   } catch (error) {
     console.error(error);
     statusLine.textContent =
-      "Tietojen lataaminen epäonnistui. Yritä myöhemmin uudelleen.";
+      "Tietojen lataaminen epäonnistui. Yritä myöhemmin uudelleen";
   } finally {
-    tableBody.removeAttribute("aria-busy");
-    loadMoreBtn.disabled = false;
+    setLoadingState(false);
   }
 }
 
-function clickSort(tbody, sortBtn, statusLine) {
-  const key = sortBtn.dataset.sortKey;
-  let order = sortBtn.dataset.order;
+function setLoadingState(isLoading) {
+  if (isLoading) statusLine.textContent = "Ladataan...";
 
-  let classToRemove = "";
-  let classToAdd = "";
-
-  if (order === "none") {
-    order = "asc";
-    classToRemove = "fa-up-down";
-    classToAdd = "fa-arrow-down-1-9";
-  } else if (order === "asc") {
-    order = "desc";
-    classToRemove = "fa-arrow-down-1-9";
-    classToAdd = "fa-arrow-up-9-1";
-  } else if (order === "desc") {
-    order = "none";
-    classToRemove = "fa-arrow-up-9-1";
-    classToAdd = "fa-up-down";
-  }
-
-  sortBtn.dataset.order = order;
-  sortBtn.querySelector("svg").classList.remove(classToRemove);
-  sortBtn.querySelector("svg").classList.add(classToAdd);
-
-  const sortedCatalog = sortCatalog(machineCatalog, key, order);
-  tbody.replaceChildren(...createTableRows(sortedCatalog));
-
-  statusLine.textContent = getTextToStatusLine(
-    machineCatalog.length,
-    order,
-    key,
-  );
+  tableBody.setAttribute("aria-busy", String(isLoading));
+  loadMoreBtn.disabled = isLoading;
 }
 
-function getTextToStatusLine(catalogSize, order, sortKey) {
-  if (order === "none" || !sortKey) {
-    return `Näytetään ${catalogSize} tuotetta (ei lajiteltu)`;
-  }
+function handleSort(clickedBtn) {
+  const key = clickedBtn.dataset.sortKey;
+  const currentOrder = clickedBtn.dataset.order;
+  const { next: nextOrder, icon: nextIcon } = SORT_CYCLE[currentOrder];
 
-  const columnTitleMap = {
-    weight_kg: "painon",
-    price_day: "hinnan",
-  };
+  sortBtns.forEach((btn) => {
+    if (btn !== clickedBtn) updateSortButtonUI(btn, "none", "fa-up-down");
+  });
 
-  const orderMap = {
-    asc: "nouseva",
-    desc: "laskeva",
-  };
+  updateSortButtonUI(clickedBtn, nextOrder, nextIcon);
 
-  return `Näytetään ${catalogSize} tuotetta — lajiteltu ${columnTitleMap[sortKey]} mukaan (${orderMap[order]})`;
+  activeSortKey = nextOrder === "none" ? null : key;
+  activeSortOrder = nextOrder;
+
+  const sortedItems = getSortedItems(items, key, nextOrder);
+  renderTable(sortedItems);
+  updateStatusLine(nextOrder, key);
 }
 
-function sortCatalog(catalog, key, order) {
-  const sortedCatalog = [...catalog];
-  if (order === "none") return sortedCatalog;
+function updateSortButtonUI(btn, order, iconClass) {
+  btn.dataset.order = order;
 
-  sortedCatalog.sort((a, b) => {
+  const svg = btn.querySelector("svg");
+  svg.classList.remove("fa-up-down", "fa-arrow-down-1-9", "fa-arrow-up-9-1");
+  svg.classList.add(iconClass);
+}
+
+function getSortedItems(list, key, order) {
+  if (order === "none") return [...list];
+
+  return [...list].sort((a, b) => {
     if (a[key] == null) return 1;
     if (b[key] == null) return -1;
+
     return order === "asc" ? a[key] - b[key] : b[key] - a[key];
   });
-
-  return sortedCatalog;
 }
 
-function createTableRows(catalog) {
-  const template = document.querySelector("#machine-item-template");
+function renderTable(list) {
+  const rows = list.map(createRow);
+  tableBody.replaceChildren(...rows);
+}
 
-  return catalog.map((item) => {
-    const tr = template.content.firstElementChild.cloneNode(true);
+function createRow(item) {
+  const tr = rowTemplate.content.firstElementChild.cloneNode(true);
 
-    tr.querySelector(".type").textContent = item.type ?? "-";
-    tr.querySelector(".name").textContent = item.name ?? "-";
+  tr.querySelector(".type").textContent = item.type ?? "-";
+  tr.querySelector(".name").textContent = item.name ?? "-";
+  tr.querySelector(".weight_kg").textContent =
+    item.weight_kg != null ? `${item.weight_kg} kg` : "-";
+  tr.querySelector(".price_day").textContent = formatPrice(item.price_day);
+  tr.querySelector(".available_from").textContent = formatDate(
+    item.available_from,
+  );
+  tr.querySelector(".accessories").textContent = formatList(item.accessories);
 
-    tr.querySelector(".weight_kg").textContent =
-      item.weight_kg != null ? `${item.weight_kg} kg` : "-";
+  return tr;
+}
 
-    tr.querySelector(".price_day").textContent =
-      item.price_day == null
-        ? "Kysy hintaa"
-        : item.price_day.toLocaleString("fi-FI", {
-            style: "currency",
-            currency: "EUR",
-          });
+function updateStatusLine(order = "none", sortKey = null) {
+  const countText = `Näytetään ${items.length}/${itemsTotal} tuotetta`;
 
-    tr.querySelector(".available_from").textContent = !item.available_from
-      ? "Ei tiedossa"
-      : new Date(item.available_from + "T12:00").toLocaleDateString("fi-FI", {
-          day: "numeric",
-          month: "numeric",
-          year: "2-digit",
-        });
+  if (order === "none" || !sortKey) {
+    statusLine.textContent = `${countText} (ei lajiteltu)`;
+    return;
+  }
 
-    const accessoriesText =
-      Array.isArray(item.accessories) && item.accessories.length > 0
-        ? item.accessories.join(", ")
-        : "-";
-    tr.querySelector(".accessories").textContent = accessoriesText;
+  const column = LABELS.columns[sortKey];
+  const direction = LABELS.orders[order];
+  statusLine.textContent = `${countText} — lajiteltu ${column} mukaan (${direction})`;
+}
 
-    return tr;
+function formatPrice(price) {
+  if (price == null) return "Kysy hintaa";
+
+  return price.toLocaleString("fi-FI", { style: "currency", currency: "EUR" });
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return "Ei tiedossa";
+
+  return new Date(`${dateStr}T12:00`).toLocaleDateString("fi-FI", {
+    day: "numeric",
+    month: "numeric",
+    year: "2-digit",
   });
+}
+
+function formatList(arr) {
+  return Array.isArray(arr) && arr.length > 0 ? arr.join(", ") : "-";
 }
