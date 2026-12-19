@@ -41,9 +41,11 @@ const pageId = document.querySelector("main").getAttribute("id");
 switch (pageId) {
   case "contact-page":
     handleContactPage();
+    break;
 
   case "listing-page":
     handleListingPage(machineCatalog);
+    break;
 
   default:
     break;
@@ -159,6 +161,7 @@ function handleContactPage() {
 
   form.noValidate = true;
 
+  initializeSelect(form, machineCatalog);
   initializeDateFields(form);
 
   // Enter form fields from LS if any
@@ -218,6 +221,22 @@ function initializeDateFields(form) {
   const today = new Date().toISOString().split("T")[0];
   startDateInput.min = today;
   endDateInput.min = today;
+}
+
+function initializeSelect(form, catalog) {
+  const select = form.elements["rental-item"];
+
+  const template = document.querySelector("#rental-option-template");
+
+  for (const item of catalog) {
+    const option = template.content.firstElementChild.cloneNode(true);
+
+    option.value = item.model;
+    option.textContent = `${item.type} - ${item.model}`;
+    option.disabled = !item.isAvailiable;
+
+    select.appendChild(option);
+  }
 }
 
 function showPopup() {

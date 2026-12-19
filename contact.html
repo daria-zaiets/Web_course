@@ -107,13 +107,10 @@
             required
           >
             <option value="" disabled selected hidden>--Valintse kone--</option>
-            <option value="kubota-kx019-4">Minikaivuri - Kubota KX019-4</option>
-            <option value="bobcat-e20">Minikaivuri - Bobcat E20</option>
-            <option value="husqvarna-lf75">Tärylevy - Husqvarna LF75</option>
-            <option value="wacker-neuson-wp1550">
-              Tärylevy - Wacker Neuson WP1550
-            </option>
-            <option value="lumag-hez30">Halkomakone - Lumag HEZ30</option>
+
+            <template id="rental-option-template">
+              <option value="model">Type - Model</option>
+            </template>
           </select>
           <p class="error-msg"></p>
         </div>
