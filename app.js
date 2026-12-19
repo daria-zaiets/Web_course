@@ -36,6 +36,14 @@ const machineCatalog = [
   },
 ];
 
+const BASE_URL = "https://vectorsigma.org/briefer/api/v1";
+const CUSTOMER_ID = 8;
+
+// machineCatalog
+let allItems = [];
+
+let currentNextCursor = null;
+
 const pageId = document.querySelector("main").getAttribute("id");
 
 switch (pageId) {
@@ -51,21 +59,83 @@ switch (pageId) {
     break;
 }
 
-function handleListingPage(catalog) {
-  const tbody = document.querySelector("tbody");
+async function fetchItems(cursor = null) {
+  const url = new URL(`${BASE_URL}/items`);
+  url.searchParams.set("customer", CUSTOMER_ID);
+  url.searchParams.set("limit", 4);
+
+  if (cursor) {
+    url.searchParams.set("cursor", cursor);
+  }
+
+  const res = await fetch(url);
+
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
+
+  const data = await res.json();
+  console.log(data);
+
+  return data;
+}
+
+async function handleListingPage(catalog) {
+  const statusLine = document.querySelector("#status-line");
+  const tableBody = document.querySelector("tbody");
+  const loadMoreBtn = document.querySelector("#load-more-btn");
   const sortBtns = document.querySelectorAll(".sortable button");
 
   for (const sortBtn of sortBtns) {
     sortBtn.addEventListener("click", () =>
-      clickSort(tbody, sortBtn, [...catalog]),
+      clickSort(tableBody, sortBtn, [...catalog], statusLine),
     );
   }
 
-  setTextToStatusLine(catalog.length, "none");
-  tbody.append(...createTableRows(catalog));
+  statusLine.textContent = getTextToStatusLine(catalog.length, "none");
+  tableBody.append(...createTableRows(catalog));
+
+  handleTableData(currentNextCursor, statusLine, tableBody, loadMoreBtn);
+
+  loadMoreBtn.addEventListener("click", () => {
+    if (currentNextCursor) {
+      handleTableData(currentNextCursor, statusLine, tableBody, loadMoreBtn);
+    }
+  });
 }
 
-function clickSort(tbody, sortBtn, catalog) {
+async function handleTableData(cursor, statusLine, tableBody, loadMoreBtn) {
+  statusLine.textContent = "Ladataan...";
+  tableBody.setAttribute("aria-busy", "true");
+  loadMoreBtn.disabled = true;
+
+  try {
+    const data = await fetchItems(cursor);
+
+    allItems = cursor ? [...allItems, ...data.items] : data.items;
+
+    if (allItems.length === 0) {
+      statusLine.textContent = "Ei tuotteita saatavilla";
+      tableBody.replaceChildren();
+      return;
+    }
+
+    // createTableRows(allItems);
+    statusLine.textContent = `Näytetään ${allItems.length}/${data.total} tuotetta (ei lajiteltu)`;
+
+    currentNextCursor = data.next;
+    loadMoreBtn.hidden = !currentNextCursor;
+  } catch (error) {
+    console.error(error);
+    statusLine.textContent =
+      "Tietojen lataaminen epäonnistui. Yritä myöhemmin uudelleen.";
+  } finally {
+    tableBody.removeAttribute("aria-busy");
+    loadMoreBtn.disabled = false;
+  }
+}
+
+function clickSort(tbody, sortBtn, catalog, statusLine) {
   const key = sortBtn.dataset.sortKey;
   let order = sortBtn.dataset.order;
 
@@ -94,15 +164,12 @@ function clickSort(tbody, sortBtn, catalog) {
   sortedCatalog = sortCatalog(catalog, key, order);
   tbody.replaceChildren(...createTableRows(sortedCatalog));
 
-  setTextToStatusLine(catalog.length, order, key);
+  statusLine.textContent = getTextToStatusLine(catalog.length, order, key);
 }
 
-function setTextToStatusLine(catalogSize, order, sortKey) {
-  const statusLine = document.querySelector("#status-line");
-
+function getTextToStatusLine(catalogSize, order, sortKey) {
   if (order === "none" || !sortKey) {
-    statusLine.textContent = `Näytetään ${catalogSize} tuotetta (ei lajiteltu)`;
-    return;
+    return `Näytetään ${catalogSize} tuotetta (ei lajiteltu)`;
   }
 
   const columnTitleMap = {
@@ -115,7 +182,7 @@ function setTextToStatusLine(catalogSize, order, sortKey) {
     desc: "laskeva",
   };
 
-  statusLine.textContent = `Näytetään ${catalogSize} tuotetta — lajiteltu ${columnTitleMap[sortKey]} mukaan (${orderMap[order]})`;
+  return `Näytetään ${catalogSize} tuotetta — lajiteltu ${columnTitleMap[sortKey]} mukaan (${orderMap[order]})`;
 }
 
 function sortCatalog(catalog, key, order) {

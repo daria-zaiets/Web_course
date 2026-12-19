@@ -306,8 +306,11 @@ footer {
 
 #listing-page {
   .table-section {
+    display: flex;
+    flex-direction: column;
+
     max-width: 40rem;
-    margin: auto;
+    margin: 0 auto;
   }
 
   .availability-info {
@@ -420,6 +423,29 @@ footer {
       }
     }
   }
+
+  #load-more-btn {
+    border: none;
+
+    padding: var(--space) var(--space-lg);
+    margin: 0 auto;
+
+    background: var(--brand-default);
+    color: var(--brand-on-brand);
+
+    border-radius: var(--radius);
+
+    font: inherit;
+    font-weight: var(--font-weight-semibold);
+
+    cursor: pointer;
+
+    transition: background-color 0.25s ease;
+
+    &:hover {
+      background: var(--brand-hover);
+    }
+  }
 }
 
 #contact-page {
@@ -517,6 +543,7 @@ footer {
       background: var(--brand-hover);
     }
   }
+
   label {
     display: block;
 
