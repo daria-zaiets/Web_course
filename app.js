@@ -59,40 +59,64 @@ function handleListingPage(catalog) {
     );
   }
 
+  setTextToStatusLine(catalog.length, "none");
   tbody.append(...createTableRows(catalog));
 }
 
 function clickSort(tbody, sortBtn, catalog) {
   const key = sortBtn.dataset.sortKey;
-  const order = sortBtn.dataset.order;
+  let order = sortBtn.dataset.order;
 
-  let sortCatalogParams = { catalog, key, order };
+  let classToRemove = "";
+  let classToAdd = "";
 
   if (order === "none") {
-    sortBtn.dataset.order = "asc";
-    sortCatalogParams = { ...sortCatalogParams, order: "asc" };
-
-    sortBtn.querySelector("svg").classList.remove("fa-up-down");
-    sortBtn.querySelector("svg").classList.add("fa-arrow-down-1-9");
+    order = "asc";
+    classToRemove = "fa-up-down";
+    classToAdd = "fa-arrow-down-1-9";
   } else if (order === "asc") {
-    sortBtn.dataset.order = "desc";
-    sortCatalogParams = { ...sortCatalogParams, order: "desc" };
-
-    sortBtn.querySelector("svg").classList.remove("fa-arrow-down-1-9");
-    sortBtn.querySelector("svg").classList.add("fa-arrow-up-9-1");
+    order = "desc";
+    classToRemove = "fa-arrow-down-1-9";
+    classToAdd = "fa-arrow-up-9-1";
   } else if (order === "desc") {
-    sortBtn.dataset.order = "none";
-    sortCatalogParams = { ...sortCatalogParams, order: "none" };
-
-    sortBtn.querySelector("svg").classList.remove("fa-arrow-up-9-1");
-    sortBtn.querySelector("svg").classList.add("fa-up-down");
+    order = "none";
+    classToRemove = "fa-arrow-up-9-1";
+    classToAdd = "fa-up-down";
   }
 
-  sortedCatalog = sortCatalog(sortCatalogParams);
+  sortBtn.dataset.order = order;
+
+  sortBtn.querySelector("svg").classList.remove(classToRemove);
+  sortBtn.querySelector("svg").classList.add(classToAdd);
+
+  sortedCatalog = sortCatalog(catalog, key, order);
   tbody.replaceChildren(...createTableRows(sortedCatalog));
+
+  setTextToStatusLine(catalog.length, order, key);
 }
 
-function sortCatalog({ catalog, key, order }) {
+function setTextToStatusLine(catalogSize, order, sortKey) {
+  const statusLine = document.querySelector("#status-line");
+
+  if (order === "none" || !sortKey) {
+    statusLine.textContent = `Näytetään ${catalogSize} tuotetta (ei lajiteltu)`;
+    return;
+  }
+
+  const columnTitleMap = {
+    weight: "painon",
+    price: "hinnan",
+  };
+
+  const orderMap = {
+    asc: "nouseva",
+    desc: "laskeva",
+  };
+
+  statusLine.textContent = `Näytetään ${catalogSize} tuotetta — lajiteltu ${columnTitleMap[sortKey]} mukaan (${orderMap[order]})`;
+}
+
+function sortCatalog(catalog, key, order) {
   let sortedCatalog = [...catalog];
 
   if (order === "none") return sortedCatalog;

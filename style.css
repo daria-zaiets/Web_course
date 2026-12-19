@@ -312,7 +312,6 @@ footer {
 
   .availability-info {
     font-size: var(--font-size-sm);
-    margin-bottom: 0;
 
     .green {
       color: var(--success);
@@ -321,6 +320,12 @@ footer {
     .red {
       color: var(--error);
     }
+  }
+
+  #status-line {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    font-style: italic;
   }
 
   table {
