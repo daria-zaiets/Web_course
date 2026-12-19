@@ -42,3 +42,17 @@ export async function fetchItems(cursor = null, statusElement = null) {
 
   return await fetchWithRetry(url, statusElement);
 }
+
+export async function fetchAllItems(statusElement = null) {
+  let allItems = [];
+  let cursor = null;
+
+  do {
+    const data = await fetchItems(cursor, statusElement);
+
+    allItems = [...allItems, ...(data.items ?? [])];
+    cursor = data.next;
+  } while (cursor);
+
+  return allItems;
+}

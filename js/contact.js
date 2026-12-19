@@ -1,16 +1,132 @@
-import { fetchItems } from "./api.js";
+import { fetchAllItems } from "./api.js";
 
-const FORM_KEY = "request-form";
-const form = document.forms[FORM_KEY];
+const STORAGE_KEY = "request-form";
+let availableMachines = [];
+
+const form = document.forms[STORAGE_KEY];
+const select = form.elements["rental-item"];
+const startDateInput = form.elements["start-date"];
+const endDateInput = form.elements["end-date"];
+const optionTemplate = document.querySelector("#rental-option-template");
+const successPopup = document.querySelector("#success-popup");
 
 form.noValidate = true;
 
-initializeSelect(form);
-initializeDateFields(form);
+await initSelectOptions();
+restoreFormData();
+updateMinDates();
 
-const saved = JSON.parse(localStorage.getItem(FORM_KEY));
+form.addEventListener("input", handleInput);
+form.addEventListener("submit", handleSubmit);
+select.addEventListener("change", handleMachineChange);
+startDateInput.addEventListener("change", handleStartDateChange);
 
-if (saved) {
+function handleInput(event) {
+  saveFormData();
+
+  const field = event.target;
+  if (field.getAttribute("aria-invalid") === "true" && field.validity.valid) {
+    clearError(field);
+  }
+}
+
+function handleMachineChange() {
+  updateMinDates();
+
+  if (startDateInput.value && !startDateInput.validity.valid) {
+    showError(startDateInput, getErrorMessage(startDateInput));
+  }
+
+  if (endDateInput.value && !endDateInput.validity.valid) {
+    showError(endDateInput, getErrorMessage(endDateInput));
+  }
+}
+
+function handleStartDateChange() {
+  updateMinDates();
+
+  if (endDateInput.value && !endDateInput.validity.valid) {
+    showError(endDateInput, getErrorMessage(endDateInput));
+  }
+}
+
+function handleSubmit(event) {
+  event.preventDefault();
+
+  if (!form.checkValidity()) {
+    showFormErrors();
+    return;
+  }
+
+  const data = Object.fromEntries(new FormData(form));
+  localStorage.setItem(`${STORAGE_KEY}-submitted`, JSON.stringify(data));
+  console.log(data);
+
+  localStorage.removeItem(STORAGE_KEY);
+  form.reset();
+  updateMinDates();
+  showSuccessPopup();
+}
+
+async function initSelectOptions() {
+  const placeholderOption = select.options[0];
+  if (placeholderOption) placeholderOption.textContent = "Ladataan koneita...";
+  select.disabled = true;
+
+  try {
+    availableMachines = await fetchAllItems();
+
+    if (availableMachines.length === 0) {
+      if (placeholderOption)
+        placeholderOption.textContent = "Ei koneita saatavilla";
+      return;
+    }
+
+    if (placeholderOption) placeholderOption.textContent = "Valitse kone...";
+
+    const options = availableMachines.map((item) => {
+      const option = optionTemplate.content.firstElementChild.cloneNode(true);
+      option.value = item.id;
+      option.textContent = [item.type, item.name].filter(Boolean).join(" - ");
+      return option;
+    });
+
+    select.append(...options);
+    select.disabled = false;
+  } catch (error) {
+    console.error("Failed to load items for select:", error);
+    if (placeholderOption) {
+      placeholderOption.textContent = "Koneiden lataus epäonnistui";
+    }
+  }
+}
+
+function updateMinDates() {
+  const today = new Date().toISOString().split("T")[0];
+
+  const selectedMachine = availableMachines.find(
+    (item) => item.id === select.value,
+  );
+
+  const machineDate = selectedMachine?.available_from;
+  const minStartDate = machineDate && machineDate > today ? machineDate : today;
+
+  startDateInput.min = minStartDate;
+  endDateInput.min =
+    startDateInput.value && startDateInput.value > minStartDate
+      ? startDateInput.value
+      : minStartDate;
+}
+
+function saveFormData() {
+  const data = Object.fromEntries(new FormData(form));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function restoreFormData() {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if (!saved) return;
+
   for (const [name, value] of Object.entries(saved)) {
     if (form.elements[name]) {
       form.elements[name].value = value;
@@ -18,109 +134,50 @@ if (saved) {
   }
 }
 
-form.addEventListener("input", () => {
-  const data = Object.fromEntries(new FormData(form));
-  localStorage.setItem(FORM_KEY, JSON.stringify(data));
-});
-
-form.addEventListener("input", (event) => {
-  const field = event.target;
-  if (field.getAttribute("aria-invalid") === "true" && field.validity.valid) {
-    clearError(field);
-  }
-});
-
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  if (!form.checkValidity()) {
-    handleFormErrors(form);
-    return;
-  }
-
-  submitFormData(form, FORM_KEY);
-});
-function submitFormData(form, formKey) {
-  const data = Object.fromEntries(new FormData(form));
-
-  localStorage.setItem(`${formKey}-submitted`, JSON.stringify(data));
-  console.log(data);
-
-  localStorage.removeItem(formKey);
-  form.reset();
-
-  showPopup();
-}
-
-function initializeDateFields(form) {
-  const startDateInput = form.elements["sart-date"];
-  const endDateInput = form.elements["end-date"];
-
-  const today = new Date().toISOString().split("T")[0];
-  startDateInput.min = today;
-  endDateInput.min = today;
-}
-
-async function initializeSelect(form) {
-  const select = form.elements["rental-item"];
-  const template = document.querySelector("#rental-option-template");
-
-  try {
-    const data = await fetchItems();
-
-    for (const item of data.items) {
-      const option = template.content.firstElementChild.cloneNode(true);
-      option.value = item.id;
-      option.textContent = `${item.type ?? ""} - ${item.name ?? ""}`;
-      select.appendChild(option);
-    }
-  } catch (error) {
-    console.error("Failed to load items for select:", error);
-  }
-}
-
-function showPopup() {
-  const popup = document.getElementById("success-popup");
-  popup.showPopover();
-
-  setTimeout(() => {
-    popup.hidePopover();
-  }, 5000);
-}
-
-function handleFormErrors(form) {
+function showFormErrors() {
   for (const element of form.elements) {
     if (!element.validity.valid) {
-      showError(element, getMessage(element));
+      showError(element, getErrorMessage(element));
     }
   }
 
-  form.querySelector(":invalid").focus();
+  form.querySelector(":invalid")?.focus();
 }
 
 function showError(field, message) {
-  document.querySelector(`#${field.id} + .error-msg`).textContent = message;
+  const errorEl = document.querySelector(`#${field.id} + .error-msg`);
+  if (errorEl) errorEl.textContent = message;
   field.setAttribute("aria-invalid", "true");
 }
 
 function clearError(field) {
-  document.querySelector(`#${field.id} + .error-msg`).textContent = "";
+  const errorEl = document.querySelector(`#${field.id} + .error-msg`);
+  if (errorEl) errorEl.textContent = "";
   field.removeAttribute("aria-invalid");
 }
 
-function getMessage(field) {
-  const v = field.validity;
-  const label = field.labels[0].textContent;
+function getErrorMessage(field) {
+  const { validity, labels, min } = field;
+  const label = labels?.[0]?.textContent ?? "Kenttä";
 
-  if (v.valueMissing) {
+  if (validity.valueMissing) {
     return `${label} on pakollinen`;
   }
-
-  if (v.typeMismatch) {
+  if (validity.typeMismatch) {
     return "Syötä kelvollinen sähköpostiosoite (esim. nimi@esimerkki.fi)";
   }
-
-  if (v.patternMismatch) {
+  if (validity.patternMismatch) {
     return "Syötä kelvollinen puhelinnumero (esim. 040 123 4567)";
   }
+  if (validity.rangeUnderflow && field.type === "date") {
+    const formattedMin = new Date(`${min}T12:00`).toLocaleDateString("fi-FI");
+    return `Valitse päivämäärä aikaisintaan ${formattedMin}`;
+  }
+
+  return "Tarkista kentän arvo";
+}
+
+function showSuccessPopup() {
+  successPopup.showPopover();
+  setTimeout(() => successPopup.hidePopover(), 5000);
 }
