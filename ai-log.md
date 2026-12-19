@@ -41,3 +41,17 @@ Tekoäly vastasi kysymyksiini selkeästi ja toimi hyvänä keskustelukumppanina 
 ### Mitä piti säätää?
 
 Koska sain tekoälyltä vain yleisiä periaatteita ja suuntaviivoja, suunnittelin ja kirjoitin varsinaisen toteutuksen täysin itse oman koodini pohjalta. Sovelsin saamiani neuvoja omaan HTML-rakenteeseeni, rakensin lajittelulogiikan useammalle sarakkeelle ja muokkasin responsiiviset tyylit sopimaan omaan ulkoasuuni. Lopuksi testasin kaikki toiminnot itse näppäimistöllä ja ruudunlukijalla.
+
+## E4
+
+### Mitä minä kysyin?
+
+Kysyin tekoälyltä apua fetch-kutsujen ja virheiden käsittelyn ymmärtämiseen. Halusin tietää tarkemmin, miten 429-virhe ja Retry-After toimivat ja miten sivutus (cursor) kannattaa toteuttaa. Lisäksi kysyin vinkkejä koodin jakamiseen eri JS-tiedostoihin sekä siihen, miten null-arvot estetään näkymästä sivulla.
+
+### Kuinka hyvin tekoäly toimi?
+
+Tekoäly selitti asiat selkeästi ja auttoi ymmärtämään, miksi esimerkiksi res.ok pitää tarkistaa erikseen. Sain hyviä vinkkejä siihen, miten datan hakemisen ja sivun päivittämisen saa pidettyä erillään toisistaan. Selitykset auttoivat hahmottamaan paremmin, miten eri lataus- ja virhetilat rakennetaan.
+
+### Mitä piti säätää?
+
+Kirjoitin toteutuksen itse omaan projektiini sopivaksi ja jaoin koodin omiin moduuleihin (api.js, listing.js, contact.js, utils.js, app.js). Muokkasin taulukon, lomakkeen ja yhteystiedot vastaamaan oman asiakkaani datan kenttiä ja säädin CSS-tyylit sopiviksi. Lopuksi testasin itse kaikki tilat läpi ja poistin testiparametrit koodista.
