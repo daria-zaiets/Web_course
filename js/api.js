@@ -56,3 +56,10 @@ export async function fetchAllItems(statusElement = null) {
 
   return allItems;
 }
+
+export async function fetchCustomer(statusElement = null) {
+  const url = new URL(`${BASE_URL}/customer`);
+  url.searchParams.set("customer", CUSTOMER_ID);
+
+  return await fetchWithRetry(url, statusElement);
+}
