@@ -1,12 +1,15 @@
 import { fetchCustomer } from "./api.js";
-
-renderFooterCustomerInfo();
+import { renderOpeningHours } from "./utils.js";
 
 const pageId = document.querySelector("main")?.getAttribute("id");
 
+const customer = await loadCustomerInfo();
+renderFooter(customer);
+
 switch (pageId) {
   case "contact-page":
-    import("./contact.js");
+    const { renderContactInfo } = await import("./contact.js");
+    renderContactInfo(customer);
     break;
 
   case "listing-page":
@@ -17,46 +20,39 @@ switch (pageId) {
     break;
 }
 
-async function renderFooterCustomerInfo() {
-  const statusEl = document.querySelector("#customer-status");
+async function loadCustomerInfo() {
+  try {
+    return await fetchCustomer();
+  } catch (error) {
+    console.error("Failed to load customer info:", error);
+    return null;
+  }
+}
 
+function renderFooter(customer) {
+  const statusEl = document.querySelector("#customer-status");
   if (!statusEl) return;
+
+  if (!customer) {
+    statusEl.textContent = "Aukioloaikojen lataus epäonnistui.";
+    return;
+  }
+
+  statusEl.textContent = "";
 
   const addressEl = document.querySelector("#footer-address");
   const hoursList = document.querySelector("#footer-hours");
   const copyrightEl = document.querySelector(".copyright");
 
-  try {
-    const customer = await fetchCustomer(statusEl);
-
-    statusEl.textContent = "";
-
-    if (addressEl) {
-      addressEl.textContent = customer.address ?? "";
-    }
-
-    if (hoursList) {
-      renderOpeningHours(hoursList, customer.hours);
-    }
-
-    if (copyrightEl && customer.company) {
-      copyrightEl.textContent = `\u00A9 2026 ${customer.company}`;
-    }
-  } catch (error) {
-    console.error("Failed to load customer info:", error);
-    statusEl.textContent = "Aukioloaikojen lataus epäonnistui";
+  if (addressEl) {
+    addressEl.textContent = customer.address ?? "";
   }
-}
 
-function renderOpeningHours(listEl, hours) {
-  if (!Array.isArray(hours) || hours.length === 0) return;
+  if (hoursList) {
+    renderOpeningHours(hoursList, customer.hours);
+  }
 
-  const items = hours.map(({ days, open, close }) => {
-    const li = document.createElement("li");
-    const time = open && close ? `${open}\u2013${close}` : "";
-    li.textContent = `${days ?? ""} ${time}`;
-    return li;
-  });
-
-  listEl.replaceChildren(...items);
+  if (copyrightEl && customer.company) {
+    copyrightEl.textContent = `\u00A9 2026 ${customer.company}`;
+  }
 }

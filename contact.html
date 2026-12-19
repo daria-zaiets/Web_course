@@ -34,17 +34,34 @@
 
     <main id="contact-page">
       <h1>Yhteystiedot</h1>
-      <p>
-        Autamme mielellämme sopivan koneen valinnassa. Voit ottaa meihin
-        yhteyttä puhelimitse, sähköpostitse tai lähettämällä vuokrauskyselyn
-        alla olevalla lomakkeella.
-      </p>
-      <ul>
-        <li>Puhelin: 040 123 4567</li>
-        <li>Sähköposti: info@konekallio.fi</li>
-      </ul>
+
+      <div id="contact-content">
+        <p>
+          Haluatko varata koneen tai kysyä lisätietoja kalustostamme? Voit
+          jättää meille viestin milloin tahansa alla olevalla lomakkeella -
+          palaamme asiaan mahdollisimman pian.
+        </p>
+
+        <p>
+          Toimipisteemme sijaitsee osoitteessa
+          <strong id="contact-address">...</strong>, ja toivotamme sinut
+          lämpimästi tervetulleeksi paikan päälle aukioloaikojemme puitteissa.
+        </p>
+
+        <p>
+          Vuokraukseen ja tiedusteluihin liittyvissä asioissa sinua auttaa
+          <strong id="contact-person">...</strong>.
+        </p>
+
+        <h3>Aukioloajat</h3>
+
+        <ul id="contact-hours">
+          <li><i>Ladataan...</i></li>
+        </ul>
+      </div>
 
       <h2>Vuokrauskysely</h2>
+
       <form id="request-form" action="/contact" method="post">
         <div class="form-field">
           <label for="first-name">Etunimi</label>
@@ -152,6 +169,7 @@
           Lähetä kysely
         </button>
       </form>
+
       <div id="success-popup" popover="manual">
         <p id="popup-message" role="status">Vuokrauskysely on valmis!</p>
       </div>

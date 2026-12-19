@@ -1,4 +1,5 @@
 import { fetchAllItems } from "./api.js";
+import { renderOpeningHours } from "./utils.js";
 
 const STORAGE_KEY = "request-form";
 let availableMachines = [];
@@ -180,4 +181,35 @@ function getErrorMessage(field) {
 function showSuccessPopup() {
   successPopup.showPopover();
   setTimeout(() => successPopup.hidePopover(), 5000);
+}
+
+export function renderContactInfo(customer) {
+  const statusEl = document.querySelector("#contact-status");
+  const addressEl = document.querySelector("#contact-address");
+  const personEl = document.querySelector("#contact-person");
+  const hoursList = document.querySelector("#contact-hours");
+
+  if (!customer) {
+    if (statusEl) statusEl.textContent = "Yhteystietojen lataus epäonnistui.";
+    if (addressEl) addressEl.textContent = "-";
+    if (personEl) personEl.textContent = "asiakaspalvelumme";
+    if (hoursList) hoursList.replaceChildren();
+    return;
+  }
+
+  if (statusEl) {
+    statusEl.textContent = "";
+  }
+
+  if (addressEl) {
+    addressEl.textContent = customer.address ?? "Ei ilmoitettu";
+  }
+
+  if (personEl) {
+    personEl.textContent = customer.contact ?? "asiakaspalvelumme";
+  }
+
+  if (hoursList) {
+    renderOpeningHours(hoursList, customer.hours);
+  }
 }
