@@ -55,36 +55,43 @@
 
         <p id="status-line" role="status"></p>
 
-        <table>
-          <thead>
-            <tr>
-              <th class="type">Tyyppi</th>
-              <th class="model">Malli</th>
-              <th class="weight sortable">
-                <button data-sort-key="weight" data-order="none">
-                  <span>Paino (kg)</span>
-                  <i class="fa-solid fa-up-down"></i>
-                </button>
-              </th>
-              <th class="price sortable">
-                <button data-sort-key="price" data-order="none">
-                  <span>€/p</span>
-                  <i class="fa-solid fa-up-down"></i>
-                </button>
-              </th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
+        <div class="table-wraapper" role="region" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th class="type">Tyyppi</th>
+                <th class="name">Malli</th>
+                <th class="weight_kg sortable">
+                  <button data-sort-key="weight_kg" data-order="none">
+                    <span>Paino</span>
+                    <i class="fa-solid fa-up-down"></i>
+                  </button>
+                </th>
+                <th class="price_day sortable">
+                  <button data-sort-key="price_day" data-order="none">
+                    <span>€/p</span>
+                    <i class="fa-solid fa-up-down"></i>
+                  </button>
+                </th>
+                <th class="available_from">Alkaen</th>
+                <th class="accessories">Lisävarusteet</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
         <button id="load-more-btn" type="button" hidden>Näytä lisää</button>
       </section>
 
       <template id="machine-item-template">
-        <tr class="available">
-          <td class="type">Minikaivuri</td>
-          <td class="model">Kubota KX019-4</td>
-          <td class="weight">1900 kg</td>
-          <td class="price">95€</td>
+        <tr>
+          <td class="type"></td>
+          <td class="name"></td>
+          <td class="weight_kg"></td>
+          <td class="price_day"></td>
+          <td class="available_from"></td>
+          <td class="accessories"></td>
         </tr>
       </template>
     </main>

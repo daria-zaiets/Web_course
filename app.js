@@ -1,46 +1,7 @@
-const machineCatalog = [
-  {
-    type: "Minikaivuri",
-    model: "Kubota KX019-4",
-    weight: 1900,
-    price: 95,
-    isAvailiable: true,
-  },
-  {
-    type: "Minikaivuri",
-    model: "Bobcat E20",
-    weight: 1980,
-    price: 100,
-    isAvailiable: false,
-  },
-  {
-    type: "Tärylevy",
-    model: "Husqvarna LF75",
-    weight: 92,
-    price: 35,
-    isAvailiable: true,
-  },
-  {
-    type: "Tärylevy",
-    model: "Wacker Neuson WP1550",
-    weight: 84,
-    price: 40,
-    isAvailiable: true,
-  },
-  {
-    type: "Halkomakone",
-    model: "Lumag HEZ 30",
-    weight: 240,
-    price: 45,
-    isAvailiable: false,
-  },
-];
-
 const BASE_URL = "https://vectorsigma.org/briefer/api/v1";
 const CUSTOMER_ID = 8;
 
-// machineCatalog
-let allItems = [];
+let machineCatalog = [];
 
 let currentNextCursor = null;
 
@@ -52,7 +13,7 @@ switch (pageId) {
     break;
 
   case "listing-page":
-    handleListingPage(machineCatalog);
+    handleListingPage();
     break;
 
   default:
@@ -74,13 +35,10 @@ async function fetchItems(cursor = null) {
     throw new Error(`HTTP ${res.status}`);
   }
 
-  const data = await res.json();
-  console.log(data);
-
-  return data;
+  return await res.json();
 }
 
-async function handleListingPage(catalog) {
+async function handleListingPage() {
   const statusLine = document.querySelector("#status-line");
   const tableBody = document.querySelector("tbody");
   const loadMoreBtn = document.querySelector("#load-more-btn");
@@ -88,12 +46,9 @@ async function handleListingPage(catalog) {
 
   for (const sortBtn of sortBtns) {
     sortBtn.addEventListener("click", () =>
-      clickSort(tableBody, sortBtn, [...catalog], statusLine),
+      clickSort(tableBody, sortBtn, statusLine),
     );
   }
-
-  statusLine.textContent = getTextToStatusLine(catalog.length, "none");
-  tableBody.append(...createTableRows(catalog));
 
   handleTableData(currentNextCursor, statusLine, tableBody, loadMoreBtn);
 
@@ -112,16 +67,17 @@ async function handleTableData(cursor, statusLine, tableBody, loadMoreBtn) {
   try {
     const data = await fetchItems(cursor);
 
-    allItems = cursor ? [...allItems, ...data.items] : data.items;
+    machineCatalog = cursor ? [...machineCatalog, ...data.items] : data.items;
 
-    if (allItems.length === 0) {
+    if (machineCatalog.length === 0) {
       statusLine.textContent = "Ei tuotteita saatavilla";
       tableBody.replaceChildren();
       return;
     }
 
-    // createTableRows(allItems);
-    statusLine.textContent = `Näytetään ${allItems.length}/${data.total} tuotetta (ei lajiteltu)`;
+    tableBody.replaceChildren(...createTableRows(machineCatalog));
+
+    statusLine.textContent = `Näytetään ${machineCatalog.length}/${data.total} tuotetta (ei lajiteltu)`;
 
     currentNextCursor = data.next;
     loadMoreBtn.hidden = !currentNextCursor;
@@ -135,7 +91,7 @@ async function handleTableData(cursor, statusLine, tableBody, loadMoreBtn) {
   }
 }
 
-function clickSort(tbody, sortBtn, catalog, statusLine) {
+function clickSort(tbody, sortBtn, statusLine) {
   const key = sortBtn.dataset.sortKey;
   let order = sortBtn.dataset.order;
 
@@ -161,10 +117,14 @@ function clickSort(tbody, sortBtn, catalog, statusLine) {
   sortBtn.querySelector("svg").classList.remove(classToRemove);
   sortBtn.querySelector("svg").classList.add(classToAdd);
 
-  sortedCatalog = sortCatalog(catalog, key, order);
+  sortedCatalog = sortCatalog(machineCatalog, key, order);
   tbody.replaceChildren(...createTableRows(sortedCatalog));
 
-  statusLine.textContent = getTextToStatusLine(catalog.length, order, key);
+  statusLine.textContent = getTextToStatusLine(
+    machineCatalog.length,
+    order,
+    key,
+  );
 }
 
 function getTextToStatusLine(catalogSize, order, sortKey) {
@@ -173,8 +133,8 @@ function getTextToStatusLine(catalogSize, order, sortKey) {
   }
 
   const columnTitleMap = {
-    weight: "painon",
-    price: "hinnan",
+    weight_kg: "painon",
+    price_day: "hinnan",
   };
 
   const orderMap = {
@@ -204,15 +164,33 @@ function createTableRows(catalog) {
   return catalog.map((item) => {
     const tr = template.content.firstElementChild.cloneNode(true);
 
-    const className = item.isAvailiable ? "available" : "unavailable";
-    tr.classList.add(className);
+    tr.querySelector(".type").textContent = item.type ?? "-";
+    tr.querySelector(".name").textContent = item.name ?? "-";
 
-    for (const property in item) {
-      if (property == "isAvailiable") break;
+    tr.querySelector(".weight_kg").textContent =
+      item.weight_kg != null ? `${item.weight_kg} kg` : "-";
 
-      td = tr.querySelector(`td.${property}`);
-      td.textContent = item[property];
-    }
+    tr.querySelector(".price_day").textContent =
+      item.price_day === null
+        ? "Kysy hintaa"
+        : item.price_day.toLocaleString("fi-FI", {
+            style: "currency",
+            currency: "EUR",
+          });
+
+    tr.querySelector(".available_from").textContent = !item.available_from
+      ? "Ei tiedossa"
+      : new Date(item.available_from + "T12:00").toLocaleDateString("fi-FI", {
+          day: "numeric",
+          month: "numeric",
+          year: "2-digit",
+        });
+
+    const accessoriesText =
+      Array.isArray(item.accessories) && item.accessories.length > 0
+        ? item.accessories.join(", ")
+        : "-";
+    tr.querySelector(".accessories").textContent = accessoriesText;
 
     return tr;
   });
