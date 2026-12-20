@@ -65,3 +65,12 @@ export async function fetchCustomer(statusElement = null) {
 
   return await fetchWithRetry(url, statusElement);
 }
+
+export async function fetchReviews(statusElement = null) {
+  const url = new URL(`${BASE_URL}/reviews`);
+
+  url.searchParams.set("customer", CUSTOMER_ID);
+  url.searchParams.set("lang", "fi");
+
+  return await fetchWithRetry(url, statusElement);
+}

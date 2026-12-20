@@ -6,11 +6,11 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="preconnect" href="https://vectorsigma.org" />
     <script type="module" src="./js/app.js" defer></script>
-    <!-- <script
+    <script
       src="https://kit.fontawesome.com/a4b5e23a1f.js"
       crossorigin="anonymous"
       defer
-    ></script> -->
+    ></script>
     <link rel="icon" href="./favicon.svg" sizes="32x32" />
 
     <title>Kone-Kallio Oy - Luotettava konevuokraamo työmaalle ja pihaan</title>
@@ -127,30 +127,36 @@
         </ul>
       </div>
 
-      <!-- <div id="reviews">
+      <section id="reviews">
         <h2>Arvostelut</h2>
 
-        <div id="top-review">
-          <input type="checkbox" id="top-check" value="true" />
-          <label for="top-check">Parhaat arvostelut</label>
+        <div id="review-filter-wrapper">
+          <input
+            type="checkbox"
+            id="filter-top-reviews"
+            value="true"
+            disabled
+          />
+          <label for="filter-top-reviews">Parhaat arvostelut</label>
         </div>
 
-        <div class="review-card" data-id="" data-rating="1">
-          <div class="review-title">
-            <h3 class="client-name">Anonyymi</h3>
-            <div class="stars">
-              <i class="fa-regular fa-star"></i>
+        <p id="reviews-status" role="status"></p>
+
+        <div id="reviews-list"></div>
+
+        <template id="review-card-template">
+          <div class="review-card" data-id="" data-rating="1">
+            <div class="review-title">
+              <h3 class="client-name">Anonyymi</h3>
+              <div class="stars">
+                <i class="fa-regular fa-star"></i>
+              </div>
             </div>
-          </div>
 
-          <p class="review-text">
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt
-            nobis est officiis inventore deleniti officia eius dignissimos
-            aliquid eligendi, fuga perspiciatis? Saepe, fugiat corrupti debitis
-            voluptatibus sunt rem ratione iure.
-          </p>
-        </div>
-      </div> -->
+            <p class="review-text"></p>
+          </div>
+        </template>
+      </section>
     </main>
 
     <footer>

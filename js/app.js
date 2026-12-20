@@ -28,6 +28,10 @@ switch (pageId) {
     import("./listing.js");
     break;
 
+  case "index-page":
+    import("./home.js");
+    break;
+
   default:
     break;
 }

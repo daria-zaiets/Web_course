@@ -244,6 +244,28 @@ footer {
   }
 }
 
+input[type="checkbox"] {
+  appearance: auto;
+  accent-color: var(--brand-default);
+
+  width: 1.25rem;
+  height: 1.25rem;
+
+  margin: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
 #index-page {
   .summary-img {
     width: 100%;
@@ -292,19 +314,31 @@ footer {
 }
 
 #reviews {
-  .review-card {
-    max-width: 20rem;
-    margin: var(--space-lg) auto;
+  margin-top: var(--space-lg);
+
+  #reviews-status {
+    width: 100%;
+    text-align: center;
   }
 
-  #top-review {
+  .review-card {
+    max-width: 40rem;
+    margin: var(--space-lg) auto;
+    padding: var(--space);
+
+    background: var(--surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius);
+  }
+
+  #review-filter-wrapper {
+    max-width: 40rem;
+    margin: var(--space-lg) auto;
+
     display: flex;
     flex-flow: row;
-    justify-content: flex-start;
+    justify-content: flex-end;
     gap: var(--space-sm);
-
-    max-width: 20rem;
-    margin: var(--space-lg) auto;
   }
 
   .review-title {
@@ -320,7 +354,7 @@ footer {
 
     .stars {
       width: 10rem;
-      text-align: center;
+      text-align: end;
       color: var(--text-primary);
     }
   }
