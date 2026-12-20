@@ -304,9 +304,10 @@ footer {
       flex: 1;
     }
 
-    .starts {
+    .stars {
       width: 10rem;
       text-align: center;
+      color: var(--text-primary);
     }
   }
 }
