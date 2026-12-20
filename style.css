@@ -154,15 +154,15 @@ a {
     color: var(--brand-on-brand);
     background: var(--brand-default);
 
-    &:hover,
-    &:focus {
+    &:hover:not(:disabled),
+    &:focus:not(:disabled) {
       color: var(--brand-on-brand);
       border-bottom: 2px solid var(--brand-on-brand);
     }
   }
 
-  &:hover,
-  &:focus {
+  &:hover:not(:disabled),
+  &:focus:not(:disabled) {
     color: var(--text-secondary);
     border-bottom: 2px solid var(--text-secondary);
   }
@@ -463,8 +463,23 @@ footer {
     font-style: italic;
   }
 
+  #form-status {
+    color: transparent;
+  }
+
   .no-js {
     display: none;
+  }
+
+  fieldset {
+    display: grid;
+    gap: var(--space);
+    margin: auto;
+
+    max-width: 40rem;
+    border: none;
+    padding: 0;
+    margin: 0;
   }
 
   .form-field {
@@ -490,12 +505,6 @@ footer {
   }
 
   form {
-    display: grid;
-    gap: var(--space);
-    margin: auto;
-
-    max-width: 40rem;
-
     ::placeholder {
       color: var(--placeholder);
     }
@@ -521,11 +530,11 @@ footer {
       background-color 0.5s ease,
       box-shadow 0.5s ease;
 
-    &:hover {
+    &:hover:not(:disabled) {
       background: var(--input-hover);
     }
 
-    &:focus {
+    &:focus:not(:disabled) {
       outline: none;
 
       color: var(--input-selected-text);
@@ -558,8 +567,13 @@ footer {
 
     transition: background-color 0.25s ease;
 
-    &:hover {
+    &:hover:not(:disabled) {
       background: var(--brand-hover);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.7;
     }
   }
 

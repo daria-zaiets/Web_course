@@ -107,116 +107,132 @@
       </noscript>
 
       <form id="request-form" class="no-js" action="/contact" method="post">
-        <div class="form-field">
-          <label for="first-name">Etunimi</label>
-          <input
-            type="text"
-            name="first-name"
-            id="first-name"
-            placeholder="Markku"
-            autocomplete="on"
-            required
-          />
-          <p class="error-msg"></p>
-        </div>
+        <fieldset id="form-fieldset">
+          <div class="form-field">
+            <label for="first-name">Etunimi</label>
+            <input
+              type="text"
+              name="first-name"
+              id="first-name"
+              placeholder="Markku"
+              autocomplete="on"
+              required
+              aria-describedby="first-name-error"
+            />
+            <p id="first-name-error" class="error-msg"></p>
+          </div>
 
-        <div class="form-field">
-          <label for="last-name">Sukunimi</label>
-          <input
-            type="text"
-            name="last-name"
-            id="last-name"
-            placeholder="Kallio"
-            autocomplete="on"
-            required
-          />
-          <p class="error-msg"></p>
-        </div>
+          <div class="form-field">
+            <label for="last-name">Sukunimi</label>
+            <input
+              type="text"
+              name="last-name"
+              id="last-name"
+              placeholder="Kallio"
+              autocomplete="on"
+              required
+              aria-describedby="last-name-error"
+            />
+            <p id="last-name-error" class="error-msg"></p>
+          </div>
 
-        <div class="form-field">
-          <label for="email">Sähköposti</label>
-          <input
-            type="email"
-            name="email"
-            id="email"
-            placeholder="kallio@example.com"
-            autocomplete="on"
-            required
-          />
-          <p class="error-msg"></p>
-        </div>
+          <div class="form-field">
+            <label for="email">Sähköposti</label>
+            <input
+              type="email"
+              name="email"
+              id="email"
+              placeholder="kallio@example.com"
+              autocomplete="on"
+              required
+              aria-describedby="email-error"
+            />
+            <p id="email-error" class="error-msg"></p>
+          </div>
 
-        <div class="form-field">
-          <label for="phone-number">Puhelinnumero </label>
-          <input
-            type="tel"
-            name="phone-number"
-            id="phone-number"
-            pattern="^\+?[0-9\s\-\(\)]{7,20}$"
-            placeholder="+358 40 123 4567"
-            autocomplete="on"
-          />
-          <p class="error-msg"></p>
-        </div>
+          <div class="form-field">
+            <label for="phone-number">Puhelinnumero </label>
+            <input
+              type="tel"
+              name="phone-number"
+              id="phone-number"
+              pattern="^\+?[0-9\s\-\(\)]{7,20}$"
+              placeholder="+358 40 123 4567"
+              autocomplete="on"
+              aria-describedby="phone-number-error"
+            />
+            <p id="phone-number-error" class="error-msg"></p>
+          </div>
 
-        <div class="form-field">
-          <label for="rental-item">Vuokrattava kone </label>
-          <select name="rental-item" id="rental-item" autocomplete="on">
-            <option value="" disabled selected hidden>--Valintse kone--</option>
+          <div class="form-field">
+            <label for="rental-item">Vuokrattava kone </label>
+            <select
+              name="rental-item"
+              id="rental-item"
+              autocomplete="on"
+              required
+              aria-describedby="rental-item-error"
+            >
+              <option value="" disabled selected hidden>
+                --Valitse kone--
+              </option>
 
-            <template id="rental-option-template">
-              <option value="model">Type - Model</option>
-            </template>
-          </select>
-          <noscript>
-            <p class="field-hint">
-              Konevalikoiman automaattinen lataus vaatii JavaScriptin. Kirjoita
-              haluamasi kone lisätietoihin alla.
-            </p>
-          </noscript>
-          <p class="error-msg"></p>
-        </div>
+              <template id="rental-option-template">
+                <option value="model">Type - Model</option>
+              </template>
+            </select>
+            <p id="rental-item-error" class="error-msg"></p>
+            <noscript>
+              <p class="field-hint">
+                Konevalikoiman automaattinen lataus vaatii JavaScriptin.
+                Kirjoita haluamasi kone lisätietoihin alla.
+              </p>
+            </noscript>
+          </div>
 
-        <div class="form-field">
-          <label for="start-date">Vuokrauksen alkamispäivä </label>
-          <input
-            type="date"
-            name="start-date"
-            id="start-date"
-            autocomplete="on"
-            required
-          />
-          <p class="error-msg"></p>
-        </div>
+          <div class="form-field">
+            <label for="start-date">Vuokrauksen alkamispäivä </label>
+            <input
+              type="date"
+              name="start-date"
+              id="start-date"
+              autocomplete="on"
+              required
+              aria-describedby="start-date-error"
+            />
+            <p id="start-date-error" class="error-msg"></p>
+          </div>
 
-        <div class="form-field">
-          <label for="end-date">Vuokrauksen päättymispäivä </label>
-          <input
-            type="date"
-            name="end-date"
-            id="end-date"
-            autocomplete="on"
-            required
-          />
-          <p class="error-msg"></p>
-        </div>
+          <div class="form-field">
+            <label for="end-date">Vuokrauksen päättymispäivä </label>
+            <input
+              type="date"
+              name="end-date"
+              id="end-date"
+              autocomplete="on"
+              required
+              aria-describedby="end-date-error"
+            />
+            <p id="end-date-error" class="error-msg"></p>
+          </div>
 
-        <div class="form-field">
-          <label for="additional-info">Lisätietoja </label>
-          <textarea
-            name="additional-info"
-            id="additional-info"
-            autocomplete="on"
-          ></textarea>
-        </div>
+          <div class="form-field">
+            <label for="additional-info">Lisätietoja </label>
+            <textarea
+              name="additional-info"
+              id="additional-info"
+              autocomplete="on"
+            ></textarea>
+          </div>
 
-        <button type="submit" popovertarget="success-popup">
-          Lähetä kysely
-        </button>
+          <button type="submit">Lähetä kysely</button>
+        </fieldset>
       </form>
 
+      <p id="form-status" role="status"></p>
+
       <div id="success-popup" popover="manual">
-        <p id="popup-message" role="status">Vuokrauskysely on valmis!</p>
+        <p id="popup-message">Vuokrauskysely on valmis!</p>
       </div>
     </main>
 

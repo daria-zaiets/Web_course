@@ -5,9 +5,13 @@ const STORAGE_KEY = "request-form";
 let availableMachines = [];
 
 const form = document.forms[STORAGE_KEY];
+
+const fieldset = document.querySelector("#form-fieldset");
+
 const select = form.elements["rental-item"];
 const startDateInput = form.elements["start-date"];
 const endDateInput = form.elements["end-date"];
+
 const optionTemplate = document.querySelector("#rental-option-template");
 const successPopup = document.querySelector("#success-popup");
 
@@ -64,17 +68,18 @@ function handleSubmit(event) {
   localStorage.setItem(`${STORAGE_KEY}-submitted`, JSON.stringify(data));
   console.log(data);
 
+  showSuccessPopup();
+
   localStorage.removeItem(STORAGE_KEY);
   form.reset();
   updateMinDates();
-  showSuccessPopup();
 }
 
 async function initSelectOptions() {
   const placeholderOption = select.options[0];
 
   if (placeholderOption) placeholderOption.textContent = "Ladataan koneita...";
-  select.disabled = true;
+  fieldset.disabled = true;
 
   try {
     availableMachines = await fetchAllItems();
@@ -97,8 +102,7 @@ async function initSelectOptions() {
     });
 
     select.append(...options);
-    select.disabled = false;
-    select.required = true;
+    fieldset.disabled = false;
   } catch (error) {
     console.error("Failed to load items for select:", error);
     if (placeholderOption) {
@@ -147,7 +151,7 @@ function showFormErrors() {
     }
   }
 
-  form.querySelector(":invalid")?.focus();
+  fieldset.querySelector(":invalid")?.focus();
 }
 
 function showError(field, message) {
@@ -184,7 +188,12 @@ function getErrorMessage(field) {
 }
 
 function showSuccessPopup() {
+  const formStatus = document.querySelector("#form-status");
+
   successPopup.showPopover();
+
+  formStatus.textContent = "Vuokrauskysely on valmis!";
+
   setTimeout(() => successPopup.hidePopover(), 5000);
 }
 
