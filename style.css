@@ -474,9 +474,7 @@ footer {
   fieldset {
     display: grid;
     gap: var(--space);
-    margin: auto;
 
-    max-width: 40rem;
     border: none;
     padding: 0;
     margin: 0;
@@ -505,6 +503,10 @@ footer {
   }
 
   form {
+    width: 100%;
+    max-width: 40rem;
+    margin: auto;
+
     ::placeholder {
       color: var(--placeholder);
     }
