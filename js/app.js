@@ -3,6 +3,18 @@ import { renderOpeningHours } from "./utils.js";
 
 const pageId = document.querySelector("main")?.getAttribute("id");
 
+const contactStatusEl = document.querySelector("#contact-status");
+const footerStatusEl = document.querySelector("#customer-status");
+footerStatusEl.closest(".footer-customer").hidden = false;
+
+if (footerStatusEl) {
+  footerStatusEl.textContent = "Ladataan...";
+}
+
+if (contactStatusEl) {
+  contactStatusEl.textContent = "Ladataan yhteystietoja...";
+}
+
 const customer = await loadCustomerInfo();
 renderFooter(customer);
 
@@ -30,19 +42,15 @@ async function loadCustomerInfo() {
 }
 
 function renderFooter(customer) {
-  const statusEl = document.querySelector("#customer-status");
-  if (!statusEl) return;
-
   if (!customer) {
-    statusEl.textContent = "Aukioloaikojen lataus epäonnistui.";
+    footerStatusEl.textContent = "Aukioloaikojen lataus epäonnistui.";
     return;
   }
 
-  statusEl.textContent = "";
+  footerStatusEl.textContent = "";
 
   const addressEl = document.querySelector("#footer-address");
   const hoursList = document.querySelector("#footer-hours");
-  const copyrightEl = document.querySelector(".copyright");
 
   if (addressEl) {
     addressEl.textContent = customer.address ?? "";
@@ -50,9 +58,5 @@ function renderFooter(customer) {
 
   if (hoursList) {
     renderOpeningHours(hoursList, customer.hours);
-  }
-
-  if (copyrightEl && customer.company) {
-    copyrightEl.textContent = `\u00A9 2026 ${customer.company}`;
   }
 }

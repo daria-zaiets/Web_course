@@ -326,14 +326,18 @@ footer {
     font-style: italic;
   }
 
-  .table-wraapper {
+  .no-js {
+    display: none;
+  }
+
+  .table-wrapper {
     width: 100%;
     overflow-x: auto;
     margin-bottom: var(--space);
   }
 
   table {
-    max-width: 100%;
+    width: 100%;
 
     border-collapse: separate;
     border-spacing: 0 var(--space);
@@ -441,6 +445,14 @@ footer {
 }
 
 #contact-page {
+  #contact-status {
+    font-style: italic;
+  }
+
+  .no-js {
+    display: none;
+  }
+
   .form-field {
     display: grid;
     gap: var(--space-xs);
@@ -462,6 +474,7 @@ footer {
       border-color: var(--error);
     }
   }
+
   form {
     display: grid;
     gap: var(--space);
@@ -579,6 +592,8 @@ footer {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+
+    padding: var(--space-lg);
   }
 
   #index-page .summary {

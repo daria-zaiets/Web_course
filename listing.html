@@ -50,7 +50,7 @@
       <section class="table-section">
         <p id="status-line" role="status"></p>
 
-        <div class="table-wraapper" role="region" tabindex="0">
+        <div class="table-wrapper no-js" role="region" tabindex="0">
           <table>
             <thead>
               <tr>
@@ -76,6 +76,14 @@
           </table>
         </div>
 
+        <noscript>
+          <p class="no-js-notice">
+            Ajantasaisen kalustolistan lataaminen vaatii JavaScriptin. Voit
+            tiedustella vapaita koneita ja vuokrahintoja käymällä
+            toimipisteessämme aukioloaikojemme puitteissa.
+          </p>
+        </noscript>
+
         <button id="load-more-btn" type="button" hidden>Näytä lisää</button>
       </section>
 
@@ -99,13 +107,13 @@
         <a href="contact.html">Yhteystiedot</a>
       </nav>
 
-      <div class="footer-customer">
-        <p id="customer-status"><i>Ladataan...</i></p>
+      <div class="footer-customer" hidden>
+        <p id="customer-status"></p>
         <p id="footer-address"></p>
         <ul id="footer-hours"></ul>
       </div>
 
-      <p class="copyright"></p>
+      <p class="copyright">&copy; 2026 Kone-Kallio OY</p>
     </footer>
   </body>
 </html>

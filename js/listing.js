@@ -11,6 +11,9 @@ const tableBody = document.querySelector("tbody");
 const loadMoreBtn = document.querySelector("#load-more-btn");
 const sortBtns = document.querySelectorAll(".sortable button");
 const rowTemplate = document.querySelector("#machine-item-template");
+const tableWrapper = document.querySelector(".table-wrapper");
+
+tableWrapper.classList.remove("no-js");
 
 const SORT_CYCLE = {
   none: { next: "asc", icon: "fa-arrow-down-1-9" },

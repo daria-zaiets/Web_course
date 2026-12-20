@@ -39,6 +39,7 @@
       <h1>Yhteystiedot</h1>
 
       <div id="contact-content">
+        <p id="contact-status" role="status"></p>
         <p>
           Haluatko varata koneen tai kysyä lisätietoja kalustostamme? Voit
           jättää meille viestin milloin tahansa alla olevalla lomakkeella -
@@ -46,26 +47,33 @@
         </p>
 
         <p>
-          Toimipisteemme sijaitsee osoitteessa
-          <strong id="contact-address">...</strong>, ja toivotamme sinut
-          lämpimästi tervetulleeksi paikan päälle aukioloaikojemme puitteissa.
+          Toivotamme sinut lämpimästi tervetulleeksi käymään paikan päällä
+          aukioloaikojemme puitteissa. Toimipisteemme osoite:
+          <strong id="contact-address">kysy asiakaspalvelusta</strong>.
         </p>
 
         <p>
           Vuokraukseen ja tiedusteluihin liittyvissä asioissa sinua auttaa
-          <strong id="contact-person">...</strong>.
+          <strong id="contact-person">asiakaspalvelumme</strong>.
         </p>
 
         <h3>Aukioloajat</h3>
-
         <ul id="contact-hours">
-          <li><i>Ladataan...</i></li>
+          <li>Tarkista ajantasaiset aukioloajat ottamalla yhteyttä</li>
         </ul>
       </div>
 
       <h2>Vuokrauskysely</h2>
 
-      <form id="request-form" action="/contact" method="post">
+      <noscript>
+        <p>
+          Yhteydenottolomakkeen käyttö vaatii JavaScriptin. Voit tehdä varauksen
+          tai kysyä lisätietoja käymällä toimipisteessämme aukioloaikojemme
+          puitteissa.
+        </p>
+      </noscript>
+
+      <form id="request-form" class="no-js" action="/contact" method="post">
         <div class="form-field">
           <label for="first-name">Etunimi</label>
           <input
@@ -120,18 +128,19 @@
 
         <div class="form-field">
           <label for="rental-item">Vuokrattava kone </label>
-          <select
-            name="rental-item"
-            id="rental-item"
-            autocomplete="on"
-            required
-          >
+          <select name="rental-item" id="rental-item" autocomplete="on">
             <option value="" disabled selected hidden>--Valintse kone--</option>
 
             <template id="rental-option-template">
               <option value="model">Type - Model</option>
             </template>
           </select>
+          <noscript>
+            <p class="field-hint">
+              Konevalikoiman automaattinen lataus vaatii JavaScriptin. Kirjoita
+              haluamasi kone lisätietoihin alla.
+            </p>
+          </noscript>
           <p class="error-msg"></p>
         </div>
 
@@ -186,13 +195,13 @@
         <a href="contact.html">Yhteystiedot</a>
       </nav>
 
-      <div class="footer-customer">
-        <p id="customer-status"><i>Ladataan...</i></p>
+      <div class="footer-customer" hidden>
+        <p id="customer-status"></p>
         <p id="footer-address"></p>
         <ul id="footer-hours"></ul>
       </div>
 
-      <p class="copyright"></p>
+      <p class="copyright">&copy; 2026 Kone-Kallio OY</p>
     </footer>
   </body>
 </html>

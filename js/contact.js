@@ -11,6 +11,7 @@ const endDateInput = form.elements["end-date"];
 const optionTemplate = document.querySelector("#rental-option-template");
 const successPopup = document.querySelector("#success-popup");
 
+form.classList.remove("no-js");
 form.noValidate = true;
 
 await initSelectOptions();
@@ -71,19 +72,22 @@ function handleSubmit(event) {
 
 async function initSelectOptions() {
   const placeholderOption = select.options[0];
+
   if (placeholderOption) placeholderOption.textContent = "Ladataan koneita...";
   select.disabled = true;
 
   try {
     availableMachines = await fetchAllItems();
 
-    if (availableMachines.length === 0) {
+    if (!availableMachines || availableMachines.length === 0) {
       if (placeholderOption)
         placeholderOption.textContent = "Ei koneita saatavilla";
       return;
     }
 
-    if (placeholderOption) placeholderOption.textContent = "Valitse kone...";
+    if (placeholderOption) {
+      placeholderOption.textContent = "Valitse kone...";
+    }
 
     const options = availableMachines.map((item) => {
       const option = optionTemplate.content.firstElementChild.cloneNode(true);
@@ -94,6 +98,7 @@ async function initSelectOptions() {
 
     select.append(...options);
     select.disabled = false;
+    select.required = true;
   } catch (error) {
     console.error("Failed to load items for select:", error);
     if (placeholderOption) {
@@ -191,9 +196,13 @@ export function renderContactInfo(customer) {
 
   if (!customer) {
     if (statusEl) statusEl.textContent = "Yhteystietojen lataus epäonnistui.";
-    if (addressEl) addressEl.textContent = "-";
+    if (addressEl) addressEl.textContent = "kysy asiakaspalvelusta";
     if (personEl) personEl.textContent = "asiakaspalvelumme";
-    if (hoursList) hoursList.replaceChildren();
+
+    if (hoursList) {
+      const li = document.createElement("li");
+      li.textContent = "Tarkista ajantasaiset aukioloajat ottamalla yhteyttä";
+    }
     return;
   }
 
@@ -202,7 +211,7 @@ export function renderContactInfo(customer) {
   }
 
   if (addressEl) {
-    addressEl.textContent = customer.address ?? "Ei ilmoitettu";
+    addressEl.textContent = customer.address ?? "kysy asiakaspalvelusta";
   }
 
   if (personEl) {
