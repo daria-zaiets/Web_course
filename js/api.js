@@ -35,6 +35,7 @@ export async function fetchWithRetry(url, statusElement = null, maxTries = 3) {
 export async function fetchItems(cursor = null, statusElement = null) {
   const url = new URL(`${BASE_URL}/items`);
   url.searchParams.set("customer", CUSTOMER_ID);
+  url.searchParams.set("lang", "fi");
 
   if (cursor) {
     url.searchParams.set("cursor", cursor);
@@ -60,6 +61,7 @@ export async function fetchAllItems(statusElement = null) {
 export async function fetchCustomer(statusElement = null) {
   const url = new URL(`${BASE_URL}/customer`);
   url.searchParams.set("customer", CUSTOMER_ID);
+  url.searchParams.set("lang", "fi");
 
   return await fetchWithRetry(url, statusElement);
 }
