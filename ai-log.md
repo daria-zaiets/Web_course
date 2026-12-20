@@ -55,3 +55,17 @@ Tekoäly selitti asiat selkeästi ja auttoi ymmärtämään, miksi esimerkiksi r
 ### Mitä piti säätää?
 
 Kirjoitin toteutuksen itse omaan projektiini sopivaksi ja jaoin koodin omiin moduuleihin (api.js, listing.js, contact.js, utils.js, app.js). Muokkasin taulukon, lomakkeen ja yhteystiedot vastaamaan oman asiakkaani datan kenttiä ja säädin CSS-tyylit sopiviksi. Lopuksi testasin itse kaikki tilat läpi ja poistin testiparametrit koodista.
+
+## E5
+
+## Mitä minä kysyin?
+
+Kysyin tekoälyltä selityksiä progressiivisesta parantamisesta (no-js ja <noscript>), kuvien optimoinnista sekä hakukoneoptimoinnin (SEO) perusasioista. Halusin ymmärtää paremmin, miten prefers-reduced-motion-mediakysely toimii ja mitä Open Graph -tagit (og:image, og:url) sekä sitemap.xml ja robots.txt tekevät. Lisäksi kysyin apua sivun suorituskyvyn mittaamiseen Lighthouse-työkalulla.
+
+## Kuinka hyvin tekoäly toimi?
+
+Tekoäly selitti asiat selkeästi. Sain hyviä vinkkejä kuvien pakkaamiseen, loading="lazy"-attribuutin käyttöön ja metakuvausten pituuksiin.
+
+## Mitä piti säätää?
+
+Pienensin ja muunsin kaikki sivuston kuvat itse WebP-muotoon sekä mittasin suorituskyvyn ennen ja jälkeen muutosten performance.md-tiedostoon. Lisäsin no-js-varasisällöt, muokkasin sivujen otsikot, kuvaukset ja Open Graph -tagit oman sivustoni osoitteisiin sopiviksi sekä loin robots.txt-, sitemap.xml- ja 404.html-tiedostot itse.
