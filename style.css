@@ -320,18 +320,6 @@ footer {
     margin: 0 auto;
   }
 
-  .availability-info {
-    font-size: var(--font-size-sm);
-
-    .green {
-      color: var(--success);
-    }
-
-    .red {
-      color: var(--error);
-    }
-  }
-
   #status-line {
     margin: 0;
     font-style: italic;
@@ -367,18 +355,6 @@ footer {
       td:last-child,
       th:last-child {
         border-radius: 0 5px 5px 0;
-      }
-    }
-
-    .available td:first-child {
-      border-left: 4px solid var(--success);
-    }
-
-    .unavailable {
-      opacity: 0.7;
-
-      td:first-child {
-        border-left: 4px solid var(--error);
       }
     }
 
