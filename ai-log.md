@@ -69,3 +69,17 @@ Tekoäly selitti asiat selkeästi. Sain hyviä vinkkejä kuvien pakkaamiseen, lo
 ## Mitä piti säätää?
 
 Pienensin ja muunsin kaikki sivuston kuvat itse WebP-muotoon sekä mittasin suorituskyvyn ennen ja jälkeen muutosten performance.md-tiedostoon. Lisäsin no-js-varasisällöt, muokkasin sivujen otsikot, kuvaukset ja Open Graph -tagit oman sivustoni osoitteisiin sopiviksi sekä loin robots.txt-, sitemap.xml- ja 404.html-tiedostot itse.
+
+## E6
+
+### Mitä minä kysyin?
+
+Kysyin tekoälyltä apua saavutettavuustarkistuksen löydösten ymmärtämiseen sekä siihen, miten WCAG-kriteerit ja Nielsenin heuristiikat toimivat käytännössä. Halusin tietää tarkemmin, miten ruudunlukija lukee lomakkeen virheilmoituksia ja tilaviestejä (`aria-describedby`, `role="status"`) sekä miten ohituslinkki toteutetaan. Lisäksi kysyin neuvoja käytettävyystestin havaintojen jäsentämiseen.
+
+### Kuinka hyvin tekoäly toimi?
+
+Tekoäly selitti saavutettavuusongelmien syyt selkeästi ja auttoi tunnistamaan oikeat WCAG-numerot omiin löydöksiini. Sain hyviä vinkkejä siihen miten `popover`-elementin ja ruudunlukijan ristiriita vältetään. Selitykset auttoivat myös vertaistestien raportoinnissa.
+
+### Mitä piti säätää?
+
+Tein kaikki saavutettavuus- ja käytettävyystestit itse omalle sivustolleni ja kolmelle kurssikaverin sivustolle. Korjasin itse löytämäni virheet (mm. kieliattribuutti, `aria-label`-nimet, ohituslinkki ja lomakkeen virheilmoitukset) sekä kirjoitin `a11y.md`-katselmuksen ja `peer/`-raportit omin sanoin testien pohjalta.
